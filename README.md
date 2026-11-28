@@ -3,6 +3,7 @@
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://www.python.org/downloads/)
 [![SolidWorks 2026](https://img.shields.io/badge/SolidWorks-2026-red.svg)](https://www.solidworks.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![M8ven Score](https://m8ven.ai/badge/mcp/locense/solidworks-mcp-python-patched)](https://m8ven.ai/mcp/locense/solidworks-mcp-python-patched?s=readme)
 
 本仓库是 [andrewbartels1/SolidworksMCP-python](https://github.com/andrewbartels1/SolidworksMCP-python) 的补丁版本，增加了对简体中文 SolidWorks 的视图名称兼容，并加强了一键工程图的布局校验。
 
