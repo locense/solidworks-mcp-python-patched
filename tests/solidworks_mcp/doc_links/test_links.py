@@ -208,6 +208,13 @@ def test_api_probe_preserves_content_path_and_ref(url: str, expected: str) -> No
     )
 
 
+@pytest.mark.parametrize("ref", ["main", "v2.2.0", "feature%2Fdocs"])
+def test_api_probe_checks_the_requested_commit_history(ref: str) -> None:
+    assert api_probe(f"{REPO}/commits/{ref}/") == (
+        f"https://api.github.com/repos/owner/proj/commits?sha={ref}&per_page=1"
+    )
+
+
 def test_check_external_checks_github_files_without_html(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

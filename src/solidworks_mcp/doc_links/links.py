@@ -290,10 +290,13 @@ _GITHUB_CONTENT = re.compile(
     r"^https://github\.com/([\w.-]+)/([\w.-]+)/(?:blob|tree)/"
     r"([^/]+)/([^?#]+)(?:[?#].*)?$"
 )
+_GITHUB_HISTORY = re.compile(
+    r"^https://github\.com/([\w.-]+)/([\w.-]+)/commits/([^/?#]+)/?(?:[?#].*)?$"
+)
 
 
 def api_probe(url: str) -> str | None:
-    """The GitHub API URL for an issue, pull request, file or directory.
+    """The GitHub API URL for issues, PRs, content or commit history.
 
     GitHub's HTML pages can reject scripts with 429/503 while the API serves
     the same resource. Content probes retain the link's ref and file path;
@@ -315,6 +318,13 @@ def api_probe(url: str) -> str | None:
         path = quote(unquote(path), safe="/")
         ref = quote(unquote(ref), safe="")
         return f"https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={ref}"
+    match = _GITHUB_HISTORY.match(url)
+    if match:
+        owner, repo, ref = match.groups()
+        ref = quote(unquote(ref), safe="")
+        return (
+            f"https://api.github.com/repos/{owner}/{repo}/commits?sha={ref}&per_page=1"
+        )
     return None
 
 
