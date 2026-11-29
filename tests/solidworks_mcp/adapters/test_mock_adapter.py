@@ -2222,18 +2222,29 @@ async def test_mock_view_placement_requires_a_model_path() -> None:
 
 
 def test_mock_orientations_match_the_com_layer() -> None:
-    """The mock's accepted orientations must match the COM implementation.
-
-    The two lists are maintained separately, so an orientation added to the
-    COM layer alone would be rejected in mock mode and accepted live — and the
-    whole test suite runs against the mock.
-    """
+    """The mock shares the COM implementation's standard orientation names."""
     from solidworks_mcp.adapters.mock_adapter import _MOCK_NAMED_VIEWS
     from solidworks_mcp.adapters.solidworks.io import _NAMED_VIEWS
 
     assert set(_NAMED_VIEWS) == set(_MOCK_NAMED_VIEWS), (
         "orientation lists have drifted between io.py and mock_adapter.py"
     )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("orientation", ["前视", "等轴测", "前視", "等角視"])
+async def test_mock_accepts_chinese_view_orientations(orientation) -> None:
+    adapter = MockSolidWorksAdapter({})
+    await adapter.connect()
+    await adapter.create_drawing()
+
+    result = await adapter.create_drawing_view(
+        {"model_path": "C:/parts/中文零件.sldprt", "orientation": orientation}
+    )
+
+    assert result.is_success
+    assert result.data["orientation"] == orientation
+    assert len((await adapter.list_drawing_views()).data) == 1
 
 
 @pytest.mark.asyncio

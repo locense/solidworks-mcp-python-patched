@@ -258,3 +258,42 @@ class TestStandardViews:
     def test_a_view_that_isnt_standard_is_used_as_given(self) -> None:
         model = self._model(self.FRENCH_VIEWS)
         assert de.standard_view_name(_Adapter(), model, "*Current") == "*Current"
+
+
+@pytest.mark.parametrize(
+    "names",
+    [
+        ("前视基准面", "上视基准面", "右视基准面", "原点"),
+        ("前視基準面", "上視基準面", "右視基準面", "原點"),
+        ("正面已重命名", "顶部已重命名", "右侧已重命名", "原点"),
+        ENGLISH,
+    ],
+)
+@pytest.mark.parametrize(
+    ("asked", "index"),
+    [
+        ("前视基准面", 0),
+        ("前視", 0),
+        ("上视", 1),
+        ("上視基準面", 1),
+        ("右视基准面", 2),
+        ("右視", 2),
+        ("原点", 3),
+        ("原點", 3),
+        ("XY", 0),
+        ("XZ", 1),
+        ("YZ", 2),
+    ],
+)
+def test_chinese_aliases_resolve_by_identity(names, asked, index) -> None:
+    adapter = _Adapter(_part(names), language="chinese")
+    assert de.entity_name(adapter, asked) == names[index]
+
+
+def test_chinese_component_alias_keeps_suffix() -> None:
+    component = _part(("装配正面", "装配顶面", "装配右面", "原点"))
+    model = SimpleNamespace(GetComponentByName=lambda name: component)
+    assert (
+        de.entity_name(_Adapter(model), "上视基准面@中文零件-1@中文装配体")
+        == "装配顶面@中文零件-1@中文装配体"
+    )

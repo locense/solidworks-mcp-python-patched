@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "solidworks-mcp-python"
-version = "2.2.0"
+version = "2.2.0.post1"
 description = "Python MCP server for SolidWorks: lets Claude and other AI agents build parts, assemblies and drawings through the SolidWorks COM API."
 # The README with relative links made absolute for PyPI: see the fancy-pypi-readme hook.
 dynamic = ["readme"]
@@ -135,11 +135,13 @@ rag = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/andrewbartels1/SolidworksMCP-python"
+"Homepage" = "https://github.com/locense/solidworks-mcp-python-patched"
 "Documentation" = "https://andrewbartels1.com/SolidworksMCP-python/"
-"Bug Reports" = "https://github.com/andrewbartels1/SolidworksMCP-python/issues"
-"Source" = "https://github.com/andrewbartels1/SolidworksMCP-python"
+"Bug Reports" = "https://github.com/locense/solidworks-mcp-python-patched/issues"
+"Source" = "https://github.com/locense/solidworks-mcp-python-patched"
 "Changelog" = "https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/CHANGELOG.md"
+
+"Upstream" = "https://github.com/andrewbartels1/SolidworksMCP-python"
 
 [project.scripts]
 solidworks-mcp = "solidworks_mcp.server:cli_main"
@@ -182,6 +184,7 @@ include = [
     "/docs",
     "/examples",
     "/README.md",
+    "/README.upstream.md",
     "/LICENSE",
     "/pyproject.toml",
 ]
@@ -199,21 +202,21 @@ path = "README.md"
 # Images: <img src="docs/..."> and ![alt](docs/...) load the raw file.
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = 'src="(?!https?://|#)([^"]+)"'
-replacement = 'src="https://raw.githubusercontent.com/andrewbartels1/SolidworksMCP-python/main/\g<1>"'
+replacement = 'src="https://raw.githubusercontent.com/locense/solidworks-mcp-python-patched/main/\g<1>"'
 
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '(!\[[^\]]*\])\((?!https?://|#)([^)\s]+)\)'
-replacement = '\g<1>(https://raw.githubusercontent.com/andrewbartels1/SolidworksMCP-python/main/\g<2>)'
+replacement = '\g<1>(https://raw.githubusercontent.com/locense/solidworks-mcp-python-patched/main/\g<2>)'
 
 # Every other relative link opens the file on GitHub. Runs after the image
 # rules, so images are already absolute and are skipped.
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '\]\((?!https?://|#|mailto:)([^)\s]+)\)'
-replacement = '](https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/\g<1>)'
+replacement = '](https://github.com/locense/solidworks-mcp-python-patched/blob/main/\g<1>)'
 
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = 'href="(?!https?://|#|mailto:)([^"]+)"'
-replacement = 'href="https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/\g<1>"'
+replacement = 'href="https://github.com/locense/solidworks-mcp-python-patched/blob/main/\g<1>"'
 
 [tool.pytest.ini_options]
 minversion = "7.0"

@@ -38,28 +38,12 @@ from .solidworks.documentation import MATERIAL_PROPERTIES
 from .solidworks.drawing_standard import gtol_problem
 from .solidworks.features import _AXIS_PLANE_PAIRS
 from .solidworks.hole_library import HoleSizeError, describe, sample_library
+from .solidworks.io import _NAMED_VIEWS
 from .solidworks.io import _normalise_unit_system as _normalise_mock_unit_system
 from .solidworks.sketch import RELATION_NAME_MAP
 
-#: Orientations the mock accepts for a drawing view. Kept in step with
-#: ``_NAMED_VIEWS`` in ``adapters/solidworks/io.py`` by a test — the two lists
-#: are maintained separately, and an orientation accepted live but rejected
-#: here could never be covered, since the suite runs against the mock.
-_MOCK_NAMED_VIEWS: frozenset[str] = frozenset(
-    {
-        "front",
-        "back",
-        "left",
-        "right",
-        "top",
-        "bottom",
-        "isometric",
-        "iso",
-        "trimetric",
-        "dimetric",
-        "current",
-    }
-)
+#: Share accepted standard orientations with the COM adapter, including Chinese.
+_MOCK_NAMED_VIEWS: frozenset[str] = frozenset(_NAMED_VIEWS)
 
 
 #: Canned assembly component tree used by ``list_features`` when a mock

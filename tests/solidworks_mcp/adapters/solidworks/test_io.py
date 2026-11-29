@@ -4797,6 +4797,88 @@ def _view_adapter(monkeypatch, view: object):  # noqa: ANN202
     return adapter
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("orientation", "actual"),
+    [
+        ("isometric", "*等轴测"),
+        ("trimetric", "*上下二等角轴测"),
+        ("dimetric", "*左右二等角轴测"),
+    ],
+)
+async def test_a_localized_view_name_is_tried_after_the_english_name(
+    monkeypatch, orientation, actual
+) -> None:
+    """Fallbacks use native names read back from simplified-Chinese SolidWorks."""
+    adapter = _build_adapter(monkeypatch)
+    adapter.currentModel = MagicMock()
+    adapter.currentModel.GetType.return_value = 3
+    adapter.swApp = MagicMock()
+    adapter.swApp.OpenDoc6.return_value = MagicMock()
+    monkeypatch.setattr(
+        "solidworks_mcp.adapters.solidworks.io._dynamic",
+        SimpleNamespace(Dispatch=lambda obj: obj),
+    )
+    names = iter([[], [], ["Drawing View1"]])
+    monkeypatch.setattr(
+        "solidworks_mcp.adapters.solidworks.io._view_names",
+        lambda adapter, drawing: next(names),
+    )
+    view = SimpleNamespace(UseSheetScale=1, ScaleDecimal=1.0)
+    adapter.currentModel.CreateDrawViewFromModelView3.side_effect = (
+        lambda _path, name, *_args: view if name == actual else None
+    )
+
+    result = await adapter.create_drawing_view(
+        {"model_path": __file__, "orientation": orientation}
+    )
+
+    assert result.is_success
+    assert result.data["orientation"] == actual
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("requested", "actual"),
+    [("current", "*Current"), ("当前视图", "*当前"), ("*当前", "*当前")],
+)
+async def test_current_view_comes_from_the_localized_palette(
+    monkeypatch, requested, actual
+) -> None:
+    view = SimpleNamespace(UseSheetScale=1, ScaleDecimal=1.0)
+    adapter = _view_adapter(monkeypatch, view)
+    drawing = adapter.currentModel
+    drawing.GenerateViewPaletteViews.return_value = True
+    drawing.GetDrawingPaletteViewNames.return_value = ["*前视", actual, "*等轴测"]
+    drawing.DropDrawingViewFromPalette2.return_value = view
+
+    result = await adapter.create_drawing_view(
+        {"model_path": __file__, "view_type": requested, "scale": 0.5}
+    )
+
+    assert result.is_success
+    assert result.data["orientation"] == actual
+    assert result.data["scale_applied"] is True
+    drawing.GenerateViewPaletteViews.assert_called_once()
+    drawing.DropDrawingViewFromPalette2.assert_called_once_with(actual, 0.1, 0.15, 0.0)
+    drawing.CreateDrawViewFromModelView3.assert_not_called()
+
+
+@pytest.mark.asyncio
+async def test_current_view_does_not_claim_success_without_a_new_view(monkeypatch) -> None:
+    adapter = _view_adapter(monkeypatch, SimpleNamespace())
+    drawing = adapter.currentModel
+    drawing.GetDrawingPaletteViewNames.return_value = ["*当前"]
+    monkeypatch.setattr(_io_module, "_view_names", lambda *_args: [])
+
+    result = await adapter.create_drawing_view(
+        {"model_path": __file__, "orientation": "当前视图"}
+    )
+
+    assert not result.is_success
+    assert "View was not created" in result.error
+
+
 class TestViewScaleAndViewType:
     """#256: a view's own scale is set and read back; view_type names the view."""
 
@@ -4904,3 +4986,53 @@ class TestViewsInAnyLanguage:
         assert result.data["orientation"] == "*Meine Ansicht"
         placed = adapter.currentModel.CreateDrawViewFromModelView3.call_args.args
         assert placed[1] == "*Meine Ansicht"
+
+
+@pytest.mark.parametrize(
+    ("requested", "english", "chinese"),
+    [
+        ("前视", "*Front", "*前视"),
+        ("*前視", "*Front", "*前视"),
+        ("后视", "*Back", "*后视"),
+        ("左視", "*Left", "*左视"),
+        ("右视", "*Right", "*右视"),
+        ("上视", "*Top", "*上视"),
+        ("下視", "*Bottom", "*下视"),
+        (" 等轴测 ", "*Isometric", "*等轴测"),
+        ("等角視", "*Isometric", "*等轴测"),
+        ("三轴测", "*Trimetric", "*三轴测"),
+        ("二等角視", "*Dimetric", "*二轴测"),
+        ("当前视图", "*Current", "*当前视图"),
+    ],
+)
+def test_chinese_view_candidates_keep_model_lookup(
+    monkeypatch, requested, english, chinese
+) -> None:
+    adapter = SimpleNamespace()
+    seen = []
+
+    def local(_adapter, model, name):
+        seen.append((model, name))
+        return "*模型自己的视图名"
+
+    monkeypatch.setattr(_io_module.default_entities, "standard_view_name", local)
+    names = _io_module._named_view_candidates(requested, adapter, "模型")
+    assert names[:2] == ("*模型自己的视图名", english)
+    assert chinese in names
+    assert len(names) == len(set(names))
+    assert seen == [("模型", english)]
+
+
+@pytest.mark.parametrize(
+    ("requested", "expected"),
+    [
+        (" *自定义视图 ", ("*自定义视图",)),
+        ("*Isometrisch", ("*Isometrisch",)),
+        ("拼写错误", ()),
+        ("", ()),
+    ],
+)
+def test_custom_views_are_preserved_and_invalid_names_rejected(
+    requested, expected
+) -> None:
+    assert _io_module._named_view_candidates(requested) == expected

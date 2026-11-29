@@ -80,6 +80,16 @@ class TestViewRoles:
         roles = std.view_roles({"A": 1, "B": 2}, {"A": None, "B": self.FRONT}, {})
         assert roles == {"A": "front"}
 
+    @pytest.mark.parametrize("orientation", ["*前视", "前视", "*前視", " 前視 "])
+    def test_a_localized_front_is_recognized(self, orientation) -> None:
+        views = {"V1": 1, "V2": 2}
+        outlines = {"V1": (0.2, 0.1, 0.23, 0.13), "V2": self.FRONT}
+
+        assert std.view_roles(views, outlines, {"V2": orientation}) == {
+            "V2": "front",
+            "V1": "side",
+        }
+
     def test_the_front_by_the_models_own_name(self) -> None:
         # #262: a German front view is "*Vorne", which never says "front".
         views = {"V1": 1, "V2": 2}
@@ -99,7 +109,7 @@ async def test_the_isometric_takes_the_models_own_name(files, monkeypatch) -> No
         "standard_view_name",
         lambda _adapter, _model, english: local[english],
     )
-    drawing = _Drawing()
+    drawing = _Drawing(iso_name="*Isometrisch")
 
     await _adapter(files, drawing).create_standard_drawing(files.part)
 
@@ -132,7 +142,14 @@ class _View:
         self.ScaleDecimal = 1.0
         self.UseSheetScale = True
         self.ScaleRatio = None
-        self._position: Any = None
+        self._position: Any = (
+            (
+                (self.outline[0] + self.outline[2]) / 2,
+                (self.outline[1] + self.outline[3]) / 2,
+            )
+            if self.outline is not None and len(self.outline) >= 4
+            else None
+        )
         self.display_mode = 2  # hidden lines removed, SolidWorks' default here
 
     def SetDisplayMode4(self, _use_parent, mode, *_flags):  # noqa: N802
@@ -156,7 +173,16 @@ class _View:
     @Position.setter
     def Position(self, value):  # noqa: N802
         x, y = getattr(value, "value", value)
+        old_x, old_y = self._position or (x, y)
         self._position = (1e-310, y) if self.garble else (x, y)
+        if self.outline is not None and len(self.outline) >= 4:
+            dx, dy = x - old_x, y - old_y
+            self.outline = (
+                self.outline[0] + dx,
+                self.outline[1] + dy,
+                self.outline[2] + dx,
+                self.outline[3] + dy,
+            )
 
 
 class _Annotation:
@@ -248,9 +274,11 @@ class _Drawing:
         accepts_format: bool = True,
         views: str = "three",
         format_notes: list[_FormatNote] | None = None,
+        iso_name: str = "*Isometric",
     ) -> None:
         self.accepts_format = accepts_format
         self.make = views
+        self.iso_name = iso_name
         self.views: dict[str, _View] = {}
         self.sheet = _Sheet()
         self.notes: list[_Annotation] = []
@@ -291,9 +319,9 @@ class _Drawing:
         self.views["Drawing View3"] = _View((0.2, 0.1, 0.23, 0.13), "*Right")
         return True
 
-    def CreateDrawViewFromModelView3(self, *args):  # noqa: N802
-        self.iso_args = args
-        if self.make != "no iso":
+    def CreateDrawViewFromModelView3(self, _path, name, *_args):  # noqa: N802
+        self.iso_args = (_path, name, *_args)
+        if self.make != "no iso" and name == self.iso_name:
             self.views["Drawing View4"] = _View((0.28, 0.2, 0.34, 0.25), "*Isometric")
 
     def InsertNote(self, text):  # noqa: N802
@@ -509,6 +537,8 @@ async def test_a_part_becomes_a_complete_a3_drawing(files) -> None:
         "standard_drawing_notes",
         "standard_drawing_check",
         "standard_drawing_title_block",
+        "standard_drawing_final_rebuild",
+        "standard_drawing_final_layout",
     ]
 
 
@@ -712,6 +742,16 @@ async def test_an_isometric_that_is_not_made_is_left_out(files) -> None:
         "Drawing View2",
         "Drawing View3",
     }
+
+
+@pytest.mark.asyncio
+async def test_the_isometric_falls_back_to_the_localized_name(files) -> None:
+    result = await _adapter(
+        files, _Drawing(iso_name="*等轴测")
+    ).create_standard_drawing(files.part)
+
+    assert result.is_success
+    assert "Drawing View4" in result.data["views"]
 
 
 @pytest.mark.asyncio
@@ -1257,3 +1297,44 @@ def test_a_title_with_no_readable_height_keeps_the_callers_cap(files) -> None:
     adapter = _adapter(files)
     assert adapter._add_subtitle(note, note.PropertyLinkedText, "Sub", 0.002) == 0.002
     assert adapter._add_subtitle(note, note.PropertyLinkedText, "Sub", None) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", ["rebuild", "final_bounds", "position"])
+async def test_invalid_layout_is_never_exported(files, monkeypatch, failure) -> None:
+    adapter = _adapter(files)
+    handle = adapter._handle_com_operation
+
+    def operation(name, fn):
+        if failure == "rebuild" and name == "standard_drawing_final_rebuild":
+            return handle(name, lambda: False)
+        return handle(name, fn)
+
+    monkeypatch.setattr(adapter, "_handle_com_operation", operation)
+    if failure == "final_bounds":
+        fits = iter([True, False])
+        monkeypatch.setattr(adapter, "_views_fit_cells", lambda _sheet: next(fits))
+    elif failure == "position":
+        monkeypatch.setattr(adapter, "_set_view_position", lambda *_args: False)
+
+    result = await adapter.create_standard_drawing(files.part)
+
+    assert not result.is_success
+    assert not any(call[0] == "export_file" for call in adapter.calls)
+    assert result.error
+
+
+def test_layout_retries_a_smaller_scale(files, monkeypatch) -> None:
+    adapter = _adapter(files)
+    sheet = std._Sheet(path="p", sheet_format="f")
+    adapter.currentModel = adapter.drawing
+    adapter._create_views(sheet)
+    fits = iter([False, True])
+    monkeypatch.setattr(adapter, "_views_fit_cells", lambda _sheet: next(fits))
+
+    first, _ = std.choose_layout(
+        {k: v for k, v in adapter._view_sizes(sheet).items() if k != "iso"}
+    )
+    layout = adapter._fit_views(sheet)
+    assert std.STANDARD_SCALES.index(sheet.scale) > std.STANDARD_SCALES.index(first)
+    assert all(layout["positioned"].values())

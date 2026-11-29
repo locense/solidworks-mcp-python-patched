@@ -46,6 +46,20 @@ _ALIASES: dict[str, int] = {
     "right plane": 2,
     "yz": 2,
     "origin": _ORIGIN_INDEX,
+    "前视": 0,
+    "前視": 0,
+    "前视基准面": 0,
+    "前視基準面": 0,
+    "上视": 1,
+    "上視": 1,
+    "上视基准面": 1,
+    "上視基準面": 1,
+    "右视": 2,
+    "右視": 2,
+    "右视基准面": 2,
+    "右視基準面": 2,
+    "原点": _ORIGIN_INDEX,
+    "原點": _ORIGIN_INDEX,
 }
 
 #: The standard views in ``GetModelViewNames`` order, by their English names.

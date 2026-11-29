@@ -16,8 +16,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = "https://raw.githubusercontent.com/andrewbartels1/SolidworksMCP-python/main/"
-BLOB = "https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/"
+RAW = "https://raw.githubusercontent.com/locense/solidworks-mcp-python-patched/main/"
+BLOB = "https://github.com/locense/solidworks-mcp-python-patched/blob/main/"
 
 
 @pytest.fixture(scope="module")
@@ -50,25 +50,22 @@ def test_no_relative_image_or_link_is_left(description: str) -> None:
     assert relative == []
 
 
-def test_images_load_the_raw_file(description: str) -> None:
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    image = re.search(r'src="(docs/[^"]+\.gif)"', readme)
-
-    assert image, "the README shows at least one demo GIF from docs/"
-    assert f'src="{RAW}{image[1]}"' in description
+def test_upstream_documentation_is_linked(description: str) -> None:
+    assert f"]({BLOB}README.upstream.md)" in description
 
 
 def test_file_links_open_on_github(description: str) -> None:
-    assert f"]({BLOB}README.es-ES.md)" in description
+    assert f"]({BLOB}LICENSE)" in description
 
 
 def test_absolute_urls_and_anchors_are_untouched(description: str) -> None:
-    assert "](https://andrewbartels1.com/SolidworksMCP-python/" in description
+    assert "](https://www.python.org/downloads/)" in description
     assert (
-        "https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/https"
+        "https://github.com/locense/solidworks-mcp-python-patched/blob/main/https"
         not in description
     )
 
 
-def test_the_registry_marker_survives(description: str) -> None:
-    assert "mcp-name: io.github.andrewbartels1/solidworks-mcp-python" in description
+def test_the_patch_version_and_source_survive(description: str) -> None:
+    assert "2.2.0.post1" in description
+    assert "locense/solidworks-mcp-python-patched" in description

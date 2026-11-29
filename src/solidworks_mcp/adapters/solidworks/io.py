@@ -71,20 +71,47 @@ _SW_DWG_PAPERS_USER_DEFINED = 12
 
 
 #: SolidWorks named views. The leading asterisk is part of the name and
-#: ``CreateDrawViewFromModelView3`` rejects the name without it.
-_NAMED_VIEWS: dict[str, str] = {
-    "front": "*Front",
-    "back": "*Back",
-    "left": "*Left",
-    "right": "*Right",
-    "top": "*Top",
-    "bottom": "*Bottom",
-    "isometric": "*Isometric",
-    "iso": "*Isometric",
-    "trimetric": "*Trimetric",
-    "dimetric": "*Dimetric",
-    "current": "*Current",
+#: ``CreateDrawViewFromModelView3`` rejects the name without it. Localized
+#: model's own name is tried first, followed by English and Chinese fallbacks.
+_NAMED_VIEW_ALIASES: dict[str, tuple[str, ...]] = {
+    "front": ("*Front", "*前视", "*前視"),
+    "back": ("*Back", "*后视", "*後視"),
+    "left": ("*Left", "*左视", "*左視"),
+    "right": ("*Right", "*右视", "*右視"),
+    "top": ("*Top", "*上视", "*上視"),
+    "bottom": ("*Bottom", "*下视", "*下視"),
+    "isometric": ("*Isometric", "*等轴测", "*等角視"),
+    "iso": ("*Isometric", "*等轴测", "*等角視"),
+    "trimetric": ("*Trimetric", "*上下二等角轴测", "*三轴测", "*不等角視"),
+    "dimetric": ("*Dimetric", "*左右二等角轴测", "*二轴测", "*二等角視"),
+    "current": ("*Current", "*当前视图", "*当前", "*當前視圖", "*當前"),
 }
+# Chinese inputs share the same canonical view and model-specific lookup.
+for _key, _aliases in tuple(_NAMED_VIEW_ALIASES.items()):
+    for _alias in _aliases[1:]:
+        _NAMED_VIEW_ALIASES[_alias.removeprefix("*")] = _aliases
+_NAMED_VIEWS: dict[str, str] = {
+    key: names[0] for key, names in _NAMED_VIEW_ALIASES.items()
+}
+
+
+def _named_view_candidates(
+    requested: str, adapter: Any = None, model: Any = None
+) -> tuple[str, ...]:
+    """Model-owned name first, then English and Chinese fallbacks, without repeats.
+
+    Unknown starred names are custom model views and are used verbatim.
+    """
+    requested = requested.strip()
+    aliases = _NAMED_VIEW_ALIASES.get(requested.removeprefix("*").casefold())
+    if aliases is None:
+        return (requested,) if requested.startswith("*") else ()
+    local = (
+        default_entities.standard_view_name(adapter, model, aliases[0])
+        if adapter is not None
+        else aliases[0]
+    )
+    return tuple(dict.fromkeys((local, *aliases)))
 
 
 #: Points to millimetres. Note schemas express text height in points.
@@ -3478,22 +3505,50 @@ class SolidWorksIOMixin:
                     default=None,
                 )
 
-            # A standard view goes by the model's own name for it, read from
-            # its view list by position, so it is right in any language (#262, fixed in 2.2.0).
-            local_view = default_entities.standard_view_name(adapter, opened, view_name)
-            view = adapter._attempt(
-                lambda: drawing.CreateDrawViewFromModelView3(
-                    path, local_view, x / 1000.0, y / 1000.0, 0.0
-                ),
-                default=None,
+            candidates = _named_view_candidates(requested, adapter, opened)
+            is_current = (
+                _NAMED_VIEWS.get(requested.removeprefix("*").casefold()) == "*Current"
             )
+            if is_current:
+                # Current is a palette entry, not a saved model view. In a
+                # simplified-Chinese installation the entry is named *当前.
+                adapter._attempt(lambda: drawing.GenerateViewPaletteViews(path))
+                palette_names = adapter._attempt(
+                    lambda: list(drawing.GetDrawingPaletteViewNames()), default=[]
+                )
+                candidates = (
+                    tuple(name for name in candidates if name in palette_names)
+                    or candidates
+                )
+            view = None
+            view_name = candidates[0]
+            after = before
+            for candidate in candidates:
+                if is_current:
+                    created = adapter._attempt(
+                        lambda candidate=candidate: drawing.DropDrawingViewFromPalette2(
+                            candidate, x / 1000.0, y / 1000.0, 0.0
+                        ),
+                        default=None,
+                    )
+                else:
+                    created = adapter._attempt(
+                        lambda candidate=candidate: drawing.CreateDrawViewFromModelView3(
+                            path, candidate, x / 1000.0, y / 1000.0, 0.0
+                        ),
+                        default=None,
+                    )
+                after = _view_names(adapter, drawing)
+                if len(after) > len(before):
+                    view = created
+                    view_name = candidate
+                    break
 
-            after = _view_names(adapter, drawing)
             if len(after) <= len(before):
                 raise Exception(
                     f"View was not created - the sheet still has {len(after)} "
                     f"view(s). Check that '{model_path}' opens on its own and "
-                    f"that '{local_view}' is a valid named view for it."
+                    f"that one of {list(candidates)} is a valid named view for it."
                 )
 
             added = [n for n in after if n not in before]

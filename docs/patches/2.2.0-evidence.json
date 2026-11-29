@@ -1,0 +1,344 @@
+{
+  "date": "2026-11-29",
+  "timezone": "Asia/Hong_Kong",
+  "version": "2.2.0.post1",
+  "E1": {
+    "branch": "sync/upstream-2.2.0-zh",
+    "upstream_tag": "v2.2.0",
+    "upstream_commit": "db355dee2cc41e2f9d3e7d60d7d8f491aa3bed6e",
+    "sync_commit": "e417322",
+    "github_upload": "not executed"
+  },
+  "E3": {
+    "command": "pytest tests -m 'not solidworks_only and not smoke' -n 4 --dist=worksteal --cov=src/solidworks_mcp --cov-report=xml:.generated/validation/coverage.xml --cov-report=term --cov-fail-under=90 --junitxml=.generated/validation/accepted.xml -q -o addopts= -o log_cli=false",
+    "passed": 4733,
+    "skipped": 7,
+    "failed": 0,
+    "seconds": 387.1,
+    "coverage": {
+      "version": "7.13.4",
+      "timestamp": "1795948960940",
+      "lines-valid": "22510",
+      "lines-covered": "22378",
+      "line-rate": "0.9941",
+      "branches-covered": "0",
+      "branches-valid": "0",
+      "branch-rate": "0",
+      "complexity": "0"
+    },
+    "skip_details": [
+      {
+        "test": ".tests.solidworks_mcp.agents.test_vector_rag",
+        "reason": "collection skipped",
+        "details": "('tests\\\\solidworks_mcp\\\\agents\\\\test_vector_rag.py', 13, \"Skipped: could not import 'faiss': No module named 'faiss'\")"
+      },
+      {
+        "test": "tests.integration.test_all_endpoints_harness.TestDocsDiscoveryCompat.test_compat_report_structure",
+        "reason": "api_compat_report.json not present — run Level C tests first",
+        "details": "tests\\integration\\test_all_endpoints_harness.py:898: api_compat_report.json not present — run Level C tests first"
+      },
+      {
+        "test": "tests.solidworks_mcp.doc_links.test_pages.test_slugify_matches_python_markdown_on_every_docs_heading",
+        "reason": "could not import 'markdown.extensions.toc': No module named 'markdown'",
+        "details": "tests\\solidworks_mcp\\doc_links\\test_pages.py:144: could not import 'markdown.extensions.toc': No module named 'markdown'"
+      },
+      {
+        "test": "tests.solidworks_mcp.ui.test_service.test_request_clarifications_success",
+        "reason": "Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)",
+        "details": "tests\\solidworks_mcp\\ui\\test_service.py:853: Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)"
+      },
+      {
+        "test": "tests.solidworks_mcp.ui.test_service.test_request_clarifications_no_credentials",
+        "reason": "Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)",
+        "details": "tests\\solidworks_mcp\\ui\\test_service.py:878: Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)"
+      },
+      {
+        "test": "tests.solidworks_mcp.ui.test_service.test_inspect_family_success",
+        "reason": "Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)",
+        "details": "tests\\solidworks_mcp\\ui\\test_service.py:895: Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)"
+      },
+      {
+        "test": "tests.solidworks_mcp.ui.test_service.test_inspect_family_missing_snapshots",
+        "reason": "Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)",
+        "details": "tests\\solidworks_mcp\\ui\\test_service.py:932: Requires LLM credentials (GH_TOKEN or GITHUB_API_KEY)"
+      }
+    ]
+  },
+  "E4": {
+    "environment": "SolidWorks 2026 SP0.0 simplified Chinese, Windows 11",
+    "passed_areas": [
+      "part",
+      "assembly",
+      "drawing",
+      "STEP export"
+    ],
+    "tools_listed": 157
+  },
+  "E6": {
+    "script": "tests/scripts/verify_chinese_names_live.py",
+    "run": "06",
+    "exit_code": 0,
+    "chinese_view_inputs_passed": [
+      "前视",
+      "后视",
+      "左视",
+      "右视",
+      "上视",
+      "下视",
+      "等轴测",
+      "三轴测",
+      "二轴测",
+      "当前视图",
+      "前視",
+      "等角視"
+    ],
+    "reopened_view_counts": [
+      12,
+      4
+    ],
+    "package_views": {
+      "工程图视图1": {
+        "role": "front",
+        "caption": "FRONT VIEW"
+      },
+      "工程图视图2": {
+        "role": "plan",
+        "caption": "TOP VIEW"
+      },
+      "工程图视图3": {
+        "role": "side",
+        "caption": "SIDE VIEW"
+      },
+      "工程图视图4": {
+        "role": "iso",
+        "caption": "ISOMETRIC VIEW"
+      }
+    },
+    "scale": "2:1",
+    "overlaps_after": 0,
+    "steps": [
+      {
+        "step": "model_property:Description",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "model_property:Material",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "model_property:Weight",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "save_model",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "drawing_units_mm",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_sheet",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_views",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_layout",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_bom",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_dimensions",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_notes",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "build_check",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "drawing_property:DrawnBy",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "drawing_property:DrawnDate",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "drawing_property:Revision",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "save_drawing",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "fit_title_block",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "final_rebuild",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "verify_view_layout",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "save_drawing_again",
+        "status": "success",
+        "error": null
+      },
+      {
+        "step": "export_pdf",
+        "status": "success",
+        "error": null
+      }
+    ],
+    "drawing_check": {
+      "status": "success",
+      "message": "The drawing passed, 3 warning(s)",
+      "passed": true,
+      "errors": 0,
+      "warnings": 3,
+      "findings": [
+        {
+          "rule": "view_not_dimensioned",
+          "severity": "warning",
+          "view": "工程图视图2",
+          "message": "View '工程图视图2' has no dimensions; use insert_model_dimensions, auto_dimension_view or add_dimension."
+        },
+        {
+          "rule": "view_not_dimensioned",
+          "severity": "warning",
+          "view": "工程图视图3",
+          "message": "View '工程图视图3' has no dimensions; use insert_model_dimensions, auto_dimension_view or add_dimension."
+        },
+        {
+          "rule": "view_not_dimensioned",
+          "severity": "warning",
+          "view": "工程图视图4",
+          "message": "View '工程图视图4' has no dimensions; use insert_model_dimensions, auto_dimension_view or add_dimension."
+        }
+      ],
+      "views": [
+        "工程图视图1",
+        "工程图视图2",
+        "工程图视图3",
+        "工程图视图4"
+      ],
+      "report": {
+        "sheet_mm": [
+          0.0,
+          0.0,
+          420.0,
+          297.0
+        ],
+        "views": [
+          {
+            "name": "工程图视图1",
+            "type": "named",
+            "pictorial": false,
+            "outline_mm": [
+              56.56,
+              100.31,
+              188.44,
+              132.19
+            ],
+            "dimensions": 1
+          },
+          {
+            "name": "工程图视图2",
+            "type": "projected",
+            "pictorial": false,
+            "outline_mm": [
+              56.56,
+              173.81,
+              188.44,
+              265.69
+            ],
+            "dimensions": 0
+          },
+          {
+            "name": "工程图视图3",
+            "type": "projected",
+            "pictorial": false,
+            "outline_mm": [
+              271.56,
+              100.31,
+              363.44,
+              132.19
+            ],
+            "dimensions": 0
+          },
+          {
+            "name": "工程图视图4",
+            "type": "named",
+            "pictorial": false,
+            "outline_mm": [
+              240.849,
+              164.824,
+              394.151,
+              274.676
+            ],
+            "dimensions": 0
+          }
+        ],
+        "title_block": {
+          "title": "中文安装板",
+          "drawn_by": "中文验收",
+          "revision": "A"
+        },
+        "model_type": null,
+        "bom": false,
+        "dangling": 0
+      },
+      "execution_time": 27.95552349090576
+    },
+    "pdf_bytes": 107751,
+    "visual_review": "Chinese title and drawing number readable; four separated views; no residual circle sketch"
+  },
+  "E7": {
+    "ruff": "passed",
+    "mypy_source_files": 154,
+    "mypy_errors": 0,
+    "doc_links": 360,
+    "relative_links": 201,
+    "doc_link_problems": 0
+  },
+  "not_executed": [
+    "SolidWorks 2024/2025 live tests",
+    "English or Traditional Chinese installation live tests",
+    "all 157 tools individually on SolidWorks",
+    "LLM API smoke tests",
+    "GitHub push/PR/Release or package publication"
+  ]
+}

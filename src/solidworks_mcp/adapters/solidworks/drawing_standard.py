@@ -23,8 +23,8 @@ Implements an A3 ISO drafting standard on SolidWorks:
   that still runs over is an overlap. ``title_block_text_height_mm`` caps
   their height for smaller text.
 * **No overlap anywhere** - checked against the real read-back geometry.
-  The scale is chosen once to fit the sheet and is never stepped down;
-  overlaps are resolved by moving dimensions.
+  The scale is chosen from measured views and reduced if placement does not
+  fit; annotation overlaps are resolved by moving dimensions.
 
 The drawing is built in separate COM steps (sheet, views, layout,
 dimensions, notes, check), each through ``_handle_com_operation`` so each
@@ -48,7 +48,13 @@ from . import dimension_layout as _layout
 from .com_utils import double_array as _double_array
 from .feature_walk import walk_feature_tree
 from .features import _null_callout
-from .io import _as_com, _resolve_drawing_view, _sw_type_info, _view_names
+from .io import (
+    _as_com,
+    _named_view_candidates,
+    _resolve_drawing_view,
+    _sw_type_info,
+    _view_names,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -217,8 +223,8 @@ def content_box(cell: Box) -> Box:
 #: Area for the four view cells: full width above the notes and title block.
 VIEW_ZONE: Box = (0.015, 0.075, 0.405, 0.282)
 #: Room for dimensions each side of a view when sizing cells: the first row
-#: (8 mm) plus one more row/column. The scale is chosen once from this fit and
-#: never stepped down; the real overlap check reports anything that remains.
+#: (8 mm) plus one more row/column. Actual view bounds are checked after
+#: placement; the next smaller scale is tried if those bounds do not fit.
 FIT_H_MARGIN = _layout.FIRST_OFFSET + _layout.COLUMN_PITCH
 FIT_V_MARGIN = _layout.FIRST_OFFSET + _layout.ROW_PITCH
 ISO_MARGIN = 0.006
@@ -457,10 +463,17 @@ def view_roles(
         gets no role.
     """
     names = list(views)
+    front_names = {
+        n.removeprefix("*").casefold() for n in _named_view_candidates("front")
+    }
+    front_names.add(front_name.strip().removeprefix("*").casefold())
 
     def _is_front(name: str) -> bool:
         orientation = orientations.get(name, "")
-        return orientation == front_name or "front" in orientation.lower()
+        return (
+            orientation.strip().removeprefix("*").casefold() in front_names
+            or "front" in orientation.lower()
+        )
 
     front = next((n for n in names if _is_front(n)), names[0])
     role = {front: "front"}
@@ -1437,22 +1450,25 @@ class SolidWorksDrawingStandardMixin:
             lambda: self.swApp.GetOpenDocumentByName(s.path), default=None
         )
         local_front = _default_entities.standard_view_name(self, model, "*Front")
-        local_iso = _default_entities.standard_view_name(self, model, "*Isometric")
         s.role = view_roles(s.views, outlines, orientations, local_front)
         # Orthographic views show hidden edges dashed (a through hole in the
         # front and side views); the isometric stays as it is.
         hidden = {n: self._show_hidden_lines(v) for n, v in s.views.items()}
         if s.include_isometric:
-            before_iso = set(_view_names(self, drawing))
-            self._attempt(
-                lambda: drawing.CreateDrawViewFromModelView3(
-                    s.path, local_iso, *_ISO_DROP_POINT, 0.0
-                ),
-                default=None,
-            )
-            s.iso_name = next(
-                (n for n in _view_names(self, drawing) if n not in before_iso), None
-            )
+            for candidate in _named_view_candidates("isometric", self, model):
+                before_iso = set(_view_names(self, drawing))
+                self._attempt(
+                    lambda candidate=candidate: drawing.CreateDrawViewFromModelView3(
+                        s.path, candidate, *_ISO_DROP_POINT, 0.0
+                    ),
+                    default=None,
+                )
+                s.iso_name = next(
+                    (n for n in _view_names(self, drawing) if n not in before_iso),
+                    None,
+                )
+                if s.iso_name:
+                    break
             if s.iso_name:
                 s.views[s.iso_name] = _resolve_drawing_view(self, drawing, s.iso_name)
                 s.role[s.iso_name] = "iso"
@@ -1486,6 +1502,18 @@ class SolidWorksDrawingStandardMixin:
                 result[s.role[n]] = ((o[2] - o[0]) / scale, (o[3] - o[1]) / scale)
         return result
 
+    def _views_fit_cells(self, s: _Sheet) -> bool:
+        """Whether every view is centred and fully inside its planned cell."""
+        for name, role in s.role.items():
+            outline = self._view_outline(s.views[name])
+            cell = s.cells.get(role)
+            if outline is None or cell is None:
+                return False
+            content = _grow(content_box(cell), 1e-4)
+            if not _layout.inside(outline, content):
+                return False
+        return True
+
     def _fit_views(self, s: _Sheet) -> dict[str, Any]:
         """Pick the scale, then centre each view in its cell.
 
@@ -1495,30 +1523,43 @@ class SolidWorksDrawingStandardMixin:
         model = self.currentModel
         sizes = self._view_sizes(s)
         iso_size = sizes.pop("iso", None)
-        s.scale, s.cells = choose_layout(sizes)
+        initial_scale, _ = choose_layout(sizes)
+        start = STANDARD_SCALES.index(initial_scale)
         sheet = _as_com(self, self._drawing().GetCurrentSheet(), "ISheet")
-        sheet.SetScale(float(s.scale[0]), float(s.scale[1]), True, False)
-        self._attempt(lambda: model.EditRebuild3(), default=None)
         s.iso_size = iso_size
-        if s.iso_name and iso_size:
-            self._fit_iso(s)
-        fc = content_box(s.cells["front"])
-        fcx, fcy = (fc[0] + fc[2]) / 2, (fc[1] + fc[3]) / 2
-        placed = {}
-        for n, r in sorted(s.role.items(), key=lambda item: item[1] != "front"):
-            c = content_box(s.cells[r])
-            x, y = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
-            if r == "plan":
-                x = fcx
-            elif r == "side":
-                y = fcy
-            placed[n] = self._set_view_position(s.views[n], x, y)
-        self._attempt(lambda: model.EditRebuild3(), default=None)
-        return {
-            "scale": scale_label(s.scale),
-            "isometric_scale": scale_label(s.iso_scale) if s.iso_scale else None,
-            "positioned": placed,
-        }
+        for candidate in STANDARD_SCALES[start:]:
+            cells = plan_cells(sizes, candidate)
+            if cells is None:
+                continue
+            s.scale, s.cells = candidate, cells
+            sheet.SetScale(float(candidate[0]), float(candidate[1]), True, False)
+            self._attempt(lambda: model.EditRebuild3(), default=None)
+            if s.iso_name and iso_size:
+                self._fit_iso(s)
+            fc = content_box(s.cells["front"])
+            fcx, fcy = (fc[0] + fc[2]) / 2, (fc[1] + fc[3]) / 2
+            placed = {}
+            for n, r in sorted(s.role.items(), key=lambda item: item[1] != "front"):
+                c = content_box(s.cells[r])
+                x, y = (c[0] + c[2]) / 2, (c[1] + c[3]) / 2
+                if r == "plan":
+                    x = fcx
+                elif r == "side":
+                    y = fcy
+                placed[n] = self._set_view_position(s.views[n], x, y)
+            self._attempt(lambda: model.EditRebuild3(), default=None)
+            if all(placed.values()) and self._views_fit_cells(s):
+                return {
+                    "scale": scale_label(s.scale),
+                    "isometric_scale": (
+                        scale_label(s.iso_scale) if s.iso_scale else None
+                    ),
+                    "positioned": placed,
+                }
+        raise RuntimeError(
+            "No standard scale put every drawing view inside its sheet cell; "
+            f"last tried {scale_label(s.scale)}."
+        )
 
     def _fit_iso(self, s: _Sheet) -> None:
         """Scale the isometric to the largest standard scale that fits its cell."""
@@ -2088,6 +2129,23 @@ class SolidWorksDrawingStandardMixin:
                     }
                 )
                 check["overlaps_after"] = check.get("overlaps_after", 0) + 1
+        rebuilt = self._handle_com_operation(
+            "standard_drawing_final_rebuild",
+            lambda: self.currentModel.EditRebuild3(),
+        )
+        _step(steps, "final_rebuild", rebuilt)
+        if not (rebuilt.is_success and rebuilt.data):
+            return failed("The final drawing rebuild failed; nothing was exported.")
+        layout_ok = self._handle_com_operation(
+            "standard_drawing_final_layout",
+            lambda: self._views_fit_cells(s),
+        )
+        _step(steps, "verify_view_layout", layout_ok)
+        if not (layout_ok.is_success and layout_ok.data):
+            return failed(
+                "The final drawing views do not fit their sheet cells; "
+                "nothing was exported."
+            )
         _step(steps, "save_drawing_again", await self.save_file(drawing_path))
         pdf = await self.export_file(pdf_path, "pdf")
         _step(steps, "export_pdf", pdf)
