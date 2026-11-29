@@ -185,9 +185,60 @@ def test_api_probe_and_headers() -> None:
         api_probe(f"{REPO}/pull/3/")
         == "https://api.github.com/repos/owner/proj/issues/3"
     )
-    assert api_probe(f"{REPO}/blob/main/x") is None
+    assert api_probe(f"{REPO}/actions") is None
     assert github_headers({"GH_TOKEN": "t"}) == {"Authorization": "Bearer t"}
     assert github_headers({}) == {}
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        (f"{REPO}/blob/main/CLAUDE.md#runbook", "CLAUDE.md?ref=main"),
+        (f"{REPO}/blob/v2.2.0/scripts/demo.py?plain=1", "scripts/demo.py?ref=v2.2.0"),
+        (f"{REPO}/tree/main/docs", "docs?ref=main"),
+        (
+            f"{REPO}/blob/feature%2Fdocs/docs/a%20b.md",
+            "docs/a%20b.md?ref=feature%2Fdocs",
+        ),
+    ],
+)
+def test_api_probe_preserves_content_path_and_ref(url: str, expected: str) -> None:
+    assert (
+        api_probe(url) == f"https://api.github.com/repos/owner/proj/contents/{expected}"
+    )
+
+
+def test_check_external_checks_github_files_without_html(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GITHUB_TOKEN", "tok")
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        # A browser-page 503 must not turn an existing source file into a dead link.
+        assert request.url.host == "api.github.com"
+        assert request.headers["Authorization"] == "Bearer tok"
+        assert request.url.params["ref"] == "main"
+        seen.append(request.url.path)
+        return httpx.Response(404 if request.url.path.endswith("missing.py") else 200)
+
+    good = f"{REPO}/blob/main/scripts/demo.py"
+    missing = f"{REPO}/blob/main/scripts/missing.py"
+    results = asyncio.run(
+        check_external(
+            [Link("docs/demos.md", 1, good), Link("docs/demos.md", 2, missing)],
+            transport=httpx.MockTransport(handler),
+            pause=0,
+        )
+    )
+    by_url = {result.url: result for result in results}
+    assert by_url[good].ok
+    assert not by_url[missing].ok
+    assert by_url[missing].detail == "HTTP 404 (GitHub API)"
+    assert sorted(seen) == [
+        "/repos/owner/proj/contents/scripts/demo.py",
+        "/repos/owner/proj/contents/scripts/missing.py",
+    ]
 
 
 async def _no_wait(_seconds: float) -> None:

@@ -18,7 +18,7 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 import httpx
 
@@ -286,25 +286,36 @@ NOT_CHECKED: dict[str, str] = {
 _GITHUB_ITEM = re.compile(
     r"^https://github\.com/([\w.-]+)/([\w.-]+)/(?:issues|pull)/(\d+)/?$"
 )
+_GITHUB_CONTENT = re.compile(
+    r"^https://github\.com/([\w.-]+)/([\w.-]+)/(?:blob|tree)/"
+    r"([^/]+)/([^?#]+)(?:[?#].*)?$"
+)
 
 
 def api_probe(url: str) -> str | None:
-    """The GitHub API URL that answers for a GitHub issue or pull request page.
+    """The GitHub API URL for an issue, pull request, file or directory.
 
-    GitHub rate-limits scripts reading its issue pages (HTTP 429) but serves
-    its API to them; the issues endpoint answers for pull requests too.
+    GitHub's HTML pages can reject scripts with 429/503 while the API serves
+    the same resource. Content probes retain the link's ref and file path;
+    refs containing slashes must encode them as ``%2F`` in the URL.
 
     Args:
         url: A link.
 
     Returns:
-        The API URL, or ``None`` when ``url`` isn't an issue or PR page.
+        The API URL, or ``None`` for other kinds of links.
     """
     match = _GITHUB_ITEM.match(url)
-    if not match:
-        return None
-    owner, repo, number = match.groups()
-    return f"https://api.github.com/repos/{owner}/{repo}/issues/{number}"
+    if match:
+        owner, repo, number = match.groups()
+        return f"https://api.github.com/repos/{owner}/{repo}/issues/{number}"
+    match = _GITHUB_CONTENT.match(url)
+    if match:
+        owner, repo, ref, path = match.groups()
+        path = quote(unquote(path), safe="/")
+        ref = quote(unquote(ref), safe="")
+        return f"https://api.github.com/repos/{owner}/{repo}/contents/{path}?ref={ref}"
+    return None
 
 
 def github_headers(environ: dict[str, str]) -> dict[str, str]:
