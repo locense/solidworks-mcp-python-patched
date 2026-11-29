@@ -84,6 +84,9 @@ jobs:
           # Keep it in sync with uv.lock.
 
       - name: Setup Pages
+        # Dependabot pull requests receive a read-only token, so the Pages API
+        # is unavailable even though the docs can still be built and checked.
+        if: github.actor != 'dependabot[bot]'
         id: pages
         uses: actions/configure-pages@v6
 
@@ -96,6 +99,7 @@ jobs:
         run: mkdocs build --clean
 
       - name: Upload artifact
+        if: github.actor != 'dependabot[bot]'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./site
