@@ -1,0 +1,1482 @@
+{
+ "tools": {
+  "total": 157,
+  "by_level": {
+   "stable": 149,
+   "beta": 0,
+   "experimental": 0,
+   "planned": 0,
+   "deprecated": 8
+  },
+  "list": [
+   {
+    "name": "activate_configuration",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Make a configuration of the active model the active one, and rebuild."
+   },
+   {
+    "name": "activate_document",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Make an already-open document the active one, so the next tools act on it."
+   },
+   {
+    "name": "add_arc",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a circular arc in the open sketch: from its centre, through three points, or tangent."
+   },
+   {
+    "name": "add_balloons",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Number the parts in a drawing view with balloons, one per part."
+   },
+   {
+    "name": "add_centerline",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a centreline (construction line) in the open sketch, in mm."
+   },
+   {
+    "name": "add_chamfer",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Bevel edges of the active part with a chamfer: `distance` along one face at `angle` (45 by default)."
+   },
+   {
+    "name": "add_circle",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a circle in the open sketch from its centre and radius, in mm."
+   },
+   {
+    "name": "add_cosmetic_thread",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a cosmetic thread to a hole or shaft, so drawings show the thread callout."
+   },
+   {
+    "name": "add_datum_tag",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a datum feature symbol (A, B, C, ...) on an edge of the active drawing."
+   },
+   {
+    "name": "add_dimension",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add one dimension to a drawing view, between edges picked by points on the sheet."
+   },
+   {
+    "name": "add_draft",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draft faces of the active part by an angle, e.g. for a moulded part."
+   },
+   {
+    "name": "add_drawing_view",
+    "family": "drawing",
+    "level": "deprecated",
+    "reason": "use `create_drawing_view`.",
+    "summary": "Place one named view of a part or assembly on the active drawing sheet; the same as `create_drawing_view`."
+   },
+   {
+    "name": "add_edge_flange",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a flange to one edge of a sheet-metal part, at a length and angle."
+   },
+   {
+    "name": "add_ellipse",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw an ellipse in the open sketch from its centre and axis lengths, in mm."
+   },
+   {
+    "name": "add_fillet",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Round edges of the active part with a constant-radius fillet."
+   },
+   {
+    "name": "add_gtol",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a GD&T feature control frame to the active drawing, e.g. position Ø0.2 (M) to A|B|C."
+   },
+   {
+    "name": "add_line",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a straight line between two points in the open sketch, in mm."
+   },
+   {
+    "name": "add_mate",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Mate two components of the active assembly: coincident, concentric, parallel, perpendicular, tangent, distance or angle."
+   },
+   {
+    "name": "add_note",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Place a text note on the active drawing sheet at a position in millimetres."
+   },
+   {
+    "name": "add_polygon",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a regular polygon (e.g. a hexagon) in the open sketch from its centre, radius and number of sides."
+   },
+   {
+    "name": "add_rectangle",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a closed, axis-aligned rectangle in the open sketch from two opposite corners, in mm."
+   },
+   {
+    "name": "add_sketch_chamfer",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Bevel corners of the open sketch, picking each corner by its point."
+   },
+   {
+    "name": "add_sketch_constraint",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a geometric relation between sketch entities: horizontal, vertical, parallel, perpendicular, tangent, coincident, concentric, equal, symmetric, collinear or fix."
+   },
+   {
+    "name": "add_sketch_dimension",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a driving dimension to sketch entities: linear, angular, radial, diameter or an ellipse axis."
+   },
+   {
+    "name": "add_sketch_fillet",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Round corners of the open sketch to a radius, picking each corner by its point."
+   },
+   {
+    "name": "add_sketch_text",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write text in the open sketch, at a point or centred on one, to deboss or emboss it."
+   },
+   {
+    "name": "add_slot",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a slot in the open sketch: straight between two centres, or along an arc."
+   },
+   {
+    "name": "add_spline",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Draw a smooth spline through a list of points in the open sketch, in mm."
+   },
+   {
+    "name": "arrange_dimensions",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Move drawing dimensions out of their views into tidy rows so nothing overlaps, then check the sheet."
+   },
+   {
+    "name": "auto_center_marks",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Insert centre marks on the holes, slots and (optionally) fillets of one drawing view."
+   },
+   {
+    "name": "auto_dimension_view",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Dimension one drawing view with SolidWorks' auto-dimension (baseline or chain)."
+   },
+   {
+    "name": "calculate_mass_properties",
+    "family": "analysis",
+    "level": "deprecated",
+    "reason": "use `get_mass_properties`.",
+    "summary": "Measure the active part or assembly's mass properties (the old name of `get_mass_properties`)."
+   },
+   {
+    "name": "check_drawing",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Check the active drawing is complete before exporting it: views, dimensions, title block, BOM."
+   },
+   {
+    "name": "check_interference",
+    "family": "analysis",
+    "level": "stable",
+    "reason": "",
+    "summary": "Find where the components of the active assembly overlap (Tools > Interference Detection)."
+   },
+   {
+    "name": "check_sketch_fully_defined",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Check whether a sketch is fully defined, under-defined or over-defined."
+   },
+   {
+    "name": "classify_feature_tree",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Classify the active model's kind (part, sheet metal, assembly, drawing and so on) from its feature tree, and suggest how to work on it."
+   },
+   {
+    "name": "close_model",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Close the active document, saving it first only if asked."
+   },
+   {
+    "name": "compare_drawing_versions",
+    "family": "drawing_analysis",
+    "level": "stable",
+    "reason": "",
+    "summary": "Compare two drawing files on disk: whether they are byte-identical, and how their sizes differ."
+   },
+   {
+    "name": "compare_templates",
+    "family": "template_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Compare two template files on disk: whether they are byte-identical, and how their sizes differ."
+   },
+   {
+    "name": "create_assembly",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Create a new, empty assembly document and make it active, ready for `insert_component`."
+   },
+   {
+    "name": "create_axis",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a reference axis along the model's x, y or z direction, through the origin."
+   },
+   {
+    "name": "create_base_flange",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Start a sheet-metal part: a base flange from a sketch, with its thickness, bend radius and K-factor."
+   },
+   {
+    "name": "create_configuration",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a configuration to the active part or assembly, e.g. a long and a short version of one part."
+   },
+   {
+    "name": "create_cut_extrude",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Cut material from the active part with a closed sketch profile: holes, slots, windows."
+   },
+   {
+    "name": "create_detail_view",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Magnify a circular area of a drawing view as a detail view, at a scale."
+   },
+   {
+    "name": "create_drawing",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Create a new, empty drawing document and make it active."
+   },
+   {
+    "name": "create_drawing_view",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Place one named view of a part or assembly on the active drawing sheet."
+   },
+   {
+    "name": "create_exploded_view",
+    "family": "assembly",
+    "level": "stable",
+    "reason": "",
+    "summary": "Explode the active assembly, automatically or step by step, and show it."
+   },
+   {
+    "name": "create_extrusion",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Extrude the sketch you just closed into a solid boss, added to the active part."
+   },
+   {
+    "name": "create_hole",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a standard Hole Wizard hole (simple, counterbored, countersunk or tapped) at a point on a flat face."
+   },
+   {
+    "name": "create_loft",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Loft a solid through two or more closed profile sketches, in order (Insert > Boss/Base > Loft)."
+   },
+   {
+    "name": "create_part",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Create a new, empty part document and make it active, ready for `create_sketch`."
+   },
+   {
+    "name": "create_reference_plane",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a reference plane offset from, at an angle to, or on a plane or flat face."
+   },
+   {
+    "name": "create_reference_point",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a reference point on an edge (at a distance or percentage along it) or at the centre of a face."
+   },
+   {
+    "name": "create_revolve",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Revolve a closed sketch around an axis, adding a solid to the active part."
+   },
+   {
+    "name": "create_rib",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add a rib from a sketched line, stiffening a wall or the inside of a shell."
+   },
+   {
+    "name": "create_section_view",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Cut a section view along a line across a drawing view, and place it on the sheet."
+   },
+   {
+    "name": "create_shell",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Hollow the active part to a wall thickness, opening the faces picked."
+   },
+   {
+    "name": "create_sketch",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Open a new sketch on a plane or a flat face of the active part, ready for lines, circles and other sketch entities."
+   },
+   {
+    "name": "create_sketched_bend",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Bend a sheet-metal part along a line sketched on one of its faces."
+   },
+   {
+    "name": "create_sweep",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Sweep a closed profile sketch along a path sketch to make a solid (Insert > Boss/Base > Sweep)."
+   },
+   {
+    "name": "create_technical_drawing",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Place a model's three standard views (front, top and side) on the active drawing sheet in one call."
+   },
+   {
+    "name": "delete_configuration",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Delete a configuration of the active model; not the active one or the only one."
+   },
+   {
+    "name": "delete_equation",
+    "family": "equations",
+    "level": "stable",
+    "reason": "",
+    "summary": "Delete an equation or global variable of the active part or assembly, by name."
+   },
+   {
+    "name": "delete_feature",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Delete a feature or sketch from the active model, along with the features that depend on it."
+   },
+   {
+    "name": "discover_solidworks_docs",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "Rebuild the SolidWorks API index on purpose. The lookups don't need it."
+   },
+   {
+    "name": "execute_macro",
+    "family": "macro_recording",
+    "level": "stable",
+    "reason": "",
+    "summary": "Run a SolidWorks macro (.swp, or legacy .swb), or VBA source text, in the running SolidWorks, calling its `main` procedure."
+   },
+   {
+    "name": "exit_sketch",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Close the open sketch so a feature can use it."
+   },
+   {
+    "name": "export_dwg",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a DWG copy of the active document; it stays open on its own file."
+   },
+   {
+    "name": "export_flat_pattern",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Export the active sheet-metal part's flat pattern to DXF or DWG, for laser or waterjet cutting."
+   },
+   {
+    "name": "export_iges",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a IGES copy of the active document; it stays open on its own file."
+   },
+   {
+    "name": "export_image",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Save a picture of the active model in a standard view, as PNG or JPG, at a chosen size."
+   },
+   {
+    "name": "export_pdf",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a PDF copy of the active document; it stays open on its own file."
+   },
+   {
+    "name": "export_step",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a STEP copy of the active document; it stays open on its own file."
+   },
+   {
+    "name": "export_stl",
+    "family": "export",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a STL copy of the active document; it stays open on its own file."
+   },
+   {
+    "name": "find_related_api_members",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "Find SolidWorks API members related to an interface or member name."
+   },
+   {
+    "name": "generate_drawing_package",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Create a complete A3 drawing of a part or assembly in one call, and save it with a PDF."
+   },
+   {
+    "name": "generate_vba_assembly_insert",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that inserts a component into the active assembly at a point."
+   },
+   {
+    "name": "generate_vba_assembly_mates",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that adds a concentric, distance, parallel, perpendicular or coincident mate between two selected faces or edges."
+   },
+   {
+    "name": "generate_vba_batch_export",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that opens every matching file in a folder and saves a STEP copy of each to another folder."
+   },
+   {
+    "name": "generate_vba_code",
+    "family": "automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro skeleton for an operation you describe: the SolidWorks connection, a check of the active document's type and optional error handling, with the operation itself left as a TODO."
+   },
+   {
+    "name": "generate_vba_drawing_dimensions",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that adds a dimension to the selected drawing entities and sets its precision."
+   },
+   {
+    "name": "generate_vba_drawing_views",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that places a model's standard views (front, top, right) on the active drawing."
+   },
+   {
+    "name": "generate_vba_extrusion",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that makes an extrusion with the full FeatureExtrusion options: both directions, draft, thin wall, end conditions."
+   },
+   {
+    "name": "generate_vba_file_operations",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that sets a custom property in every configuration, or runs Pack and Go on the active document."
+   },
+   {
+    "name": "generate_vba_macro_recorder",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA starting point: a macro skeleton to fill in, or a note on starting and stopping SolidWorks' macro recorder."
+   },
+   {
+    "name": "generate_vba_part_modeling",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro for a shell or a fillet on the active part."
+   },
+   {
+    "name": "generate_vba_revolve",
+    "family": "vba_generation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Write a VBA macro that revolves the selected sketch, with both-direction and thin-wall options."
+   },
+   {
+    "name": "get_api_enum",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "Look up a SolidWorks API enum's members and their integer values."
+   },
+   {
+    "name": "get_custom_properties",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Read the active document's custom properties, such as PartNo, Description or Revision."
+   },
+   {
+    "name": "get_dimension",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Read one dimension of the active model by its full name, e.g. \"D1@Sketch1\"."
+   },
+   {
+    "name": "get_file_properties",
+    "family": "file_management",
+    "level": "deprecated",
+    "reason": "use `get_model_info`.",
+    "summary": "Report the active document's file details: name, path, size, dates, type, configuration and unsaved changes."
+   },
+   {
+    "name": "get_mass_properties",
+    "family": "analysis",
+    "level": "stable",
+    "reason": "",
+    "summary": "Measure the active part or assembly's mass properties: volume, surface area, mass, centre of mass and moments of inertia."
+   },
+   {
+    "name": "get_material",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Report the active part's material with its strength and stiffness, or any library material's."
+   },
+   {
+    "name": "get_model_info",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Report the active document's title, path, type, configuration, unsaved changes, feature count, rebuild status and file details."
+   },
+   {
+    "name": "get_selected_entities",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Describe the faces, edges and vertices selected in the SolidWorks window right now."
+   },
+   {
+    "name": "insert_bom_table",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Insert a bill-of-materials table for an assembly view on the active drawing."
+   },
+   {
+    "name": "insert_component",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Insert a part or sub-assembly file into the active assembly at a position in mm."
+   },
+   {
+    "name": "insert_model_dimensions",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Bring the model's dimensions into the active drawing's views, each dimension shown once."
+   },
+   {
+    "name": "list_available_materials",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the materials in the installed SolidWorks material libraries."
+   },
+   {
+    "name": "list_components",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the top-level components of the active assembly by instance name, e.g. \"bracket-1\"."
+   },
+   {
+    "name": "list_configurations",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the names of the active model's configurations, and which one is active."
+   },
+   {
+    "name": "list_drawing_views",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the views on the active drawing, by name."
+   },
+   {
+    "name": "list_equations",
+    "family": "equations",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the active part's or assembly's equations and global variables, with their values."
+   },
+   {
+    "name": "list_features",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the feature tree of the active part or assembly, in order."
+   },
+   {
+    "name": "list_hole_sizes",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "List the Hole Wizard's hole types and sizes for a standard, or one size's dimensions."
+   },
+   {
+    "name": "list_model_dimensions",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "List every dimension in the active part or assembly with its full name and value."
+   },
+   {
+    "name": "list_open_documents",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "List every document open in SolidWorks and say which one is active."
+   },
+   {
+    "name": "load_assembly",
+    "family": "file_management",
+    "level": "deprecated",
+    "reason": "use `open_model`.",
+    "summary": "Open an assembly (.sldasm) from disk and make it the active document."
+   },
+   {
+    "name": "load_part",
+    "family": "file_management",
+    "level": "deprecated",
+    "reason": "use `open_model`.",
+    "summary": "Open a part (.sldprt) from disk and make it the active document."
+   },
+   {
+    "name": "lookup_api_interface",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "List every method and property of a SolidWorks COM interface."
+   },
+   {
+    "name": "lookup_api_method",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "Look up one SolidWorks API method or property: parameters, return type, description."
+   },
+   {
+    "name": "measure_entities",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Measure faces, edges or vertices of the active model with SolidWorks' Measure tool."
+   },
+   {
+    "name": "mirror_components",
+    "family": "assembly",
+    "level": "stable",
+    "reason": "",
+    "summary": "Mirror assembly components about a plane, as instances of the same parts."
+   },
+   {
+    "name": "mirror_feature",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Mirror solid bodies or features of the active part about a plane."
+   },
+   {
+    "name": "open_model",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Open a part, assembly or drawing from disk and make it the active document."
+   },
+   {
+    "name": "pack_and_go_assembly",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Copy an assembly and every file it uses into one folder that opens on its own."
+   },
+   {
+    "name": "pattern_circular",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Repeat features of the active part around an axis, e.g. a ring of bosses or ribs."
+   },
+   {
+    "name": "pattern_components",
+    "family": "assembly",
+    "level": "stable",
+    "reason": "",
+    "summary": "Repeat assembly components in a row along an axis, or around one."
+   },
+   {
+    "name": "pattern_linear",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Repeat features of the active part in a row or a grid, e.g. a row of holes."
+   },
+   {
+    "name": "rebuild_model",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Rebuild the active model and report each feature that fails, with the reason and a fix."
+   },
+   {
+    "name": "rename_feature",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Rename a feature in the active model's feature tree."
+   },
+   {
+    "name": "replace_component",
+    "family": "assembly",
+    "level": "stable",
+    "reason": "",
+    "summary": "Swap an assembly component for another part or assembly file."
+   },
+   {
+    "name": "reset_circuit_breaker",
+    "family": "server_admin",
+    "level": "stable",
+    "reason": "",
+    "summary": "Let calls through again to operations the server paused after repeated failures."
+   },
+   {
+    "name": "save_as",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Save the active document under a new path, as a SolidWorks file or in an exchange format such as STEP or IGES."
+   },
+   {
+    "name": "save_as_template",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Save the active part, assembly or drawing as a template, so new documents start from it."
+   },
+   {
+    "name": "save_assembly",
+    "family": "file_management",
+    "level": "deprecated",
+    "reason": "use `save_file`.",
+    "summary": "Save the active assembly in place, or as a new .sldasm, optionally copying the parts it uses alongside."
+   },
+   {
+    "name": "save_body_as_part",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Save one solid body of the active multibody part as a new part file (Insert > Features > Save Bodies)."
+   },
+   {
+    "name": "save_file",
+    "family": "file_management",
+    "level": "stable",
+    "reason": "",
+    "summary": "Save the active part, assembly or drawing, to its own path or to a new path in its own format."
+   },
+   {
+    "name": "save_part",
+    "family": "file_management",
+    "level": "deprecated",
+    "reason": "use `save_file`.",
+    "summary": "Save the active part in place, or as a new .sldprt with the target path checked first."
+   },
+   {
+    "name": "search_solidworks_api_help",
+    "family": "docs_discovery",
+    "level": "stable",
+    "reason": "",
+    "summary": "Search SolidWorks API interface and member names by keyword."
+   },
+   {
+    "name": "select_face_edges",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Select every edge of one face of the active part, ready for `add_fillet` or `add_chamfer` with no edge names."
+   },
+   {
+    "name": "select_feature",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Select a feature, sketch, plane or component by name in the active document."
+   },
+   {
+    "name": "set_component_state",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Fix or float an assembly component, make a sub-assembly flexible, or hide it or make it transparent."
+   },
+   {
+    "name": "set_construction_geometry",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Make sketch entities construction geometry, or normal again, by id."
+   },
+   {
+    "name": "set_custom_property",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Create or overwrite one text custom property on the active document, e.g. PartNo or DrawnBy."
+   },
+   {
+    "name": "set_dimension",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Change one length dimension of the active model, in mm, and rebuild."
+   },
+   {
+    "name": "set_equation",
+    "family": "equations",
+    "level": "stable",
+    "reason": "",
+    "summary": "Add or change an equation or global variable, so one value drives others (a parametric part)."
+   },
+   {
+    "name": "set_exploded_view",
+    "family": "assembly",
+    "level": "stable",
+    "reason": "",
+    "summary": "Show the active assembly exploded, or collapse it."
+   },
+   {
+    "name": "set_flat_pattern",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Flatten a sheet-metal part to its blank, or fold it back, and measure it."
+   },
+   {
+    "name": "set_material",
+    "family": "engineering_data",
+    "level": "stable",
+    "reason": "",
+    "summary": "Assign a library material to the active part, e.g. \"AISI 1020\" or \"6061-T6 (SS)\"."
+   },
+   {
+    "name": "set_sheet_scale",
+    "family": "drawing_automation",
+    "level": "stable",
+    "reason": "",
+    "summary": "Set the active drawing sheet's scale, e.g. 1:2; views that use the sheet scale follow it."
+   },
+   {
+    "name": "set_sketch_text",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Rewrite the text in a sketch and rebuild, so debossed lettering shows it."
+   },
+   {
+    "name": "set_units",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Set the active document's length units: mm, cm, m, in or ft."
+   },
+   {
+    "name": "sketch_circular_pattern",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Repeat sketch entities around the sketch origin, e.g. a bolt circle."
+   },
+   {
+    "name": "sketch_convert_entities",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Copy model edges, or a face's whole outline, into the open sketch (Convert Entities)."
+   },
+   {
+    "name": "sketch_extend",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Lengthen a sketch entity from its end nearest a point until it meets the next entity."
+   },
+   {
+    "name": "sketch_linear_pattern",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Repeat sketch entities in a straight line at a fixed spacing."
+   },
+   {
+    "name": "sketch_mirror",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Mirror sketch entities about a centreline in the open sketch."
+   },
+   {
+    "name": "sketch_offset",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Offset sketch entities by a distance in mm, outward or inward, e.g. for a wall or a clearance."
+   },
+   {
+    "name": "sketch_trim",
+    "family": "sketching",
+    "level": "stable",
+    "reason": "",
+    "summary": "Trim away the piece of a sketch entity at a point, back to where it meets others."
+   },
+   {
+    "name": "sketch_tutorial_simple_hole",
+    "family": "sketching",
+    "level": "deprecated",
+    "reason": "no replacement.",
+    "summary": "Demonstrate the sketch steps: draw a 5 mm circle at the origin on the Top plane and close the sketch."
+   },
+   {
+    "name": "suppress_feature",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Suppress or unsuppress a feature of the active model; suppressed features stay in the tree but are not built."
+   },
+   {
+    "name": "undo",
+    "family": "modeling",
+    "level": "stable",
+    "reason": "",
+    "summary": "Undo the last operations in the active model (Edit > Undo)."
+   },
+   {
+    "name": "update_sheet_format",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Change the active drawing sheet's format and paper size, keeping every view."
+   },
+   {
+    "name": "update_title_block",
+    "family": "drawing",
+    "level": "stable",
+    "reason": "",
+    "summary": "Change the active drawing's title-block fields: title, drawing number, drawn by, date, revision, company."
+   },
+   {
+    "name": "verify_model",
+    "family": "analysis",
+    "level": "stable",
+    "reason": "",
+    "summary": "Check the active part or assembly against what you meant to build, one pass/fail check per expected value."
+   }
+  ]
+ },
+ "com": {
+  "type_library": "83A33D31-27C5-11CE-BFD4-00400513BB57x0x34x0",
+  "core": {
+   "covered": 284,
+   "total": 2838
+  },
+  "api": {
+   "covered": 324,
+   "total": 5985
+  },
+  "interfaces": [
+   {
+    "name": "ISldWorks",
+    "covered": [
+     "ActivateDoc3",
+     "CloseDoc",
+     "Frame",
+     "GetConfigurationNames",
+     "GetCurrentLanguage",
+     "GetDocuments",
+     "GetExecutablePath",
+     "GetExportFileData",
+     "GetMassProperties",
+     "GetMathUtility",
+     "GetOpenDocumentByName",
+     "GetProcessID",
+     "GetUserPreferenceStringValue",
+     "GetUserPreferenceToggle",
+     "NewAssembly",
+     "NewDocument",
+     "NewDrawing2",
+     "NewPart",
+     "OpenDoc6",
+     "RevisionNumber",
+     "RunMacro2",
+     "SetUserPreferenceIntegerValue",
+     "SetUserPreferenceToggle"
+    ],
+    "total": 330
+   },
+   {
+    "name": "IModelDoc2",
+    "covered": [
+     "AddConfiguration2",
+     "AddDiameterDimension2",
+     "AddDimension",
+     "AddDimension2",
+     "AddHorizontalDimension2",
+     "AddRadialDimension2",
+     "AddRelation",
+     "AddVerticalDimension2",
+     "ClearSelection2",
+     "Create3PointArc",
+     "CreateArc",
+     "CreateCenterLine",
+     "CreateCircleByRadius",
+     "CreateCircularSketchStepAndRepeat",
+     "CreateEllipse",
+     "CreateLine",
+     "CreateLinearSketchStepAndRepeat",
+     "CreatePoint",
+     "CreateTangentArc",
+     "DeleteConfiguration2",
+     "EditDelete",
+     "EditRebuild3",
+     "EditSketch",
+     "EditSuppress2",
+     "EditUndo",
+     "EditUndo2",
+     "EditUnsuppress2",
+     "FeatureByPositionReverse",
+     "FeatureChamferType",
+     "FeatureCut3",
+     "FeatureCut4",
+     "FeatureFillet3",
+     "FeatureRevolve2",
+     "FirstFeature",
+     "ForceRebuild3",
+     "GetActiveConfiguration",
+     "GetActiveSketch2",
+     "GetConfigurationNames",
+     "GetDependencies2",
+     "GetEquationMgr",
+     "GetFeatureCount",
+     "GetLineCount",
+     "GetMassProperties",
+     "GetModelViewNames",
+     "GetNext",
+     "GetPathName",
+     "GetSaveFlag",
+     "GetTitle",
+     "GetType",
+     "GetUserPreferenceStringValue",
+     "GetUserPreferenceToggle",
+     "GraphicsRedraw2",
+     "InsertAxis2",
+     "InsertDatumTag2",
+     "InsertFeatureShell",
+     "InsertGtol",
+     "InsertNote",
+     "InsertProtrusionBlend2",
+     "InsertProtrusionSwept4",
+     "InsertRib",
+     "InsertSketch",
+     "InsertSketchForEdgeFlange",
+     "InsertSketchText",
+     "IsExploded",
+     "Lock",
+     "Parameter",
+     "Save",
+     "Save3",
+     "SaveAs",
+     "SaveAs2",
+     "SaveAs3",
+     "SaveBMP",
+     "Select",
+     "SetBendState",
+     "SetSaveFlag",
+     "SetUserPreferenceIntegerValue",
+     "SetUserPreferenceToggle",
+     "ShowConfiguration2",
+     "ShowNamedView2",
+     "SketchAddConstraints",
+     "SketchMirror",
+     "SketchOffset2",
+     "SketchTrim",
+     "SketchUseEdge",
+     "ViewZoomtofit",
+     "ViewZoomtofit2"
+    ],
+    "total": 758
+   },
+   {
+    "name": "IModelDocExtension",
+    "covered": [
+     "AddDimension",
+     "CreateMassProperty",
+     "CreateMeasure",
+     "CustomPropertyManager",
+     "DeleteSelection2",
+     "GetAnnotations",
+     "GetMassProperties",
+     "GetUserPreferenceInteger",
+     "GetUserPreferenceToggle",
+     "GetWhatsWrong",
+     "GetWhatsWrongCount",
+     "InsertBomTable4",
+     "IsExploded",
+     "SaveAs",
+     "SaveAs2",
+     "SaveAs3",
+     "SelectByID2",
+     "SetUserPreferenceInteger",
+     "SetUserPreferenceToggle"
+    ],
+    "total": 337
+   },
+   {
+    "name": "IPartDoc",
+    "covered": [
+     "CreateExplodedView",
+     "ExportToDWG2",
+     "FeatureByName",
+     "FeatureExtrusion2",
+     "FeatureExtrusion3",
+     "FeatureExtrusionThin2",
+     "FeatureRevolve2",
+     "FirstFeature",
+     "GetBodies2",
+     "GetExplodedViewNames",
+     "GetMaterialPropertyName2",
+     "GetPartBox",
+     "InsertMirrorFeature",
+     "SetMaterialPropertyName2",
+     "ShowExploded"
+    ],
+    "total": 167
+   },
+   {
+    "name": "IAssemblyDoc",
+    "covered": [
+     "AddComponent4",
+     "AddComponent5",
+     "AddMate5",
+     "AutoExplode",
+     "CompConfigProperties5",
+     "CreateExplodedView",
+     "FeatureByName",
+     "FixComponent",
+     "GetBox",
+     "GetComponentByName",
+     "GetComponentCount",
+     "GetComponents",
+     "GetExplodedViewNames",
+     "MirrorComponents3",
+     "ReplaceComponents2",
+     "SetComponentTransparent",
+     "ShowExploded",
+     "ShowExploded2",
+     "UnfixComponent"
+    ],
+    "total": 198
+   },
+   {
+    "name": "IDrawingDoc",
+    "covered": [
+     "ActivateView",
+     "AutoBalloon5",
+     "AutoDimension",
+     "Create1stAngleViews2",
+     "Create3rdAngleViews2",
+     "CreateAutoBalloonOptions",
+     "CreateDetailViewAt4",
+     "CreateDrawViewFromModelView3",
+     "CreateSectionViewAt5",
+     "EditSheet",
+     "EditSketch",
+     "EditTemplate",
+     "FeatureByName",
+     "GetCurrentSheet",
+     "GetFirstView",
+     "GetViews",
+     "InsertModelAnnotations3",
+     "SetupSheet5"
+    ],
+    "total": 272
+   },
+   {
+    "name": "IFeatureManager",
+    "covered": [
+     "CreateCustomBendAllowance",
+     "CreateDefinition",
+     "CreateFeature",
+     "CreateSaveBodyFeature",
+     "FeatureCircularPattern5",
+     "FeatureCut3",
+     "FeatureCut4",
+     "FeatureExtrusion2",
+     "FeatureExtrusion3",
+     "FeatureExtrusionThin2",
+     "FeatureFillet3",
+     "FeatureLinearPattern5",
+     "FeatureRevolve2",
+     "GetFeatureCount",
+     "GetFlatPatternFolder",
+     "HoleWizard5",
+     "InsertCosmeticThread3",
+     "InsertFeatureChamfer",
+     "InsertMirrorFeature",
+     "InsertMultiFaceDraft",
+     "InsertProtrusionBlend2",
+     "InsertProtrusionSwept4",
+     "InsertRefPlane",
+     "InsertReferencePoint",
+     "InsertRib",
+     "InsertSheetMetalBaseFlange2",
+     "InsertSheetMetalEdgeFlange2"
+    ],
+    "total": 268
+   },
+   {
+    "name": "ISketchManager",
+    "covered": [
+     "Create3PointArc",
+     "CreateArc",
+     "CreateCenterLine",
+     "CreateCenterRectangle",
+     "CreateChamfer",
+     "CreateCircleByRadius",
+     "CreateCircularSketchStepAndRepeat",
+     "CreateCornerRectangle",
+     "CreateEllipse",
+     "CreateFillet",
+     "CreateLine",
+     "CreateLinearSketchStepAndRepeat",
+     "CreatePoint",
+     "CreatePolygon",
+     "CreateSketchSlot",
+     "CreateSpline2",
+     "CreateTangentArc",
+     "InsertSketch",
+     "SketchExtend",
+     "SketchOffset2",
+     "SketchTrim",
+     "SketchUseEdge",
+     "SketchUseEdge3"
+    ],
+    "total": 83
+   },
+   {
+    "name": "ISelectionMgr",
+    "covered": [
+     "CreateSelectData",
+     "GetSelectedObject6",
+     "GetSelectedObjectCount2",
+     "GetSelectedObjectType3"
+    ],
+    "total": 61
+   },
+   {
+    "name": "IComponent2",
+    "covered": [
+     "CustomPropertyManager",
+     "FeatureByName",
+     "FirstFeature",
+     "GetBodies2",
+     "GetBox",
+     "GetChildren",
+     "GetConfigurationNames",
+     "GetConstrainedStatus",
+     "GetID",
+     "GetModelDoc2",
+     "GetPathName",
+     "GetSuppression2",
+     "GetType",
+     "GetXform",
+     "IsEnvelope",
+     "IsFixed",
+     "IsSuppressed",
+     "Select",
+     "Select2",
+     "Select4",
+     "SetSuppression2"
+    ],
+    "total": 147
+   },
+   {
+    "name": "IFeature",
+    "covered": [
+     "GetBox",
+     "GetChildren",
+     "GetDefinition",
+     "GetErrorCode2",
+     "GetFaces",
+     "GetFirstDisplayDimension",
+     "GetFirstSubFeature",
+     "GetID",
+     "GetNameForSelection",
+     "GetNextDisplayDimension",
+     "GetNextFeature",
+     "GetNextSubFeature",
+     "GetParents",
+     "GetSpecificFeature2",
+     "GetTypeName2",
+     "IsSuppressed",
+     "IsSuppressed2",
+     "ModifyDefinition",
+     "Parameter",
+     "Select",
+     "Select2",
+     "SetSuppression2"
+    ],
+    "total": 115
+   },
+   {
+    "name": "ISketch",
+    "covered": [
+     "AutoDimension",
+     "GetConstrainedStatus",
+     "GetLineCount",
+     "GetSketchContours",
+     "GetSketchPoints2",
+     "GetSketchSegments",
+     "GetSketchTextSegments"
+    ],
+    "total": 102
+   }
+  ]
+ }
+}

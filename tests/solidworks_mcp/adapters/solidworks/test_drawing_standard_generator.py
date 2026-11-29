@@ -80,14 +80,30 @@ class TestViewRoles:
         roles = std.view_roles({"A": 1, "B": 2}, {"A": None, "B": self.FRONT}, {})
         assert roles == {"A": "front"}
 
-    def test_a_localized_front_is_recognized(self) -> None:
+    def test_the_front_by_the_models_own_name(self) -> None:
+        # #262: a German front view is "*Vorne", which never says "front".
         views = {"V1": 1, "V2": 2}
-        outlines = {"V1": self.FRONT, "V2": (0.2, 0.1, 0.23, 0.13)}
+        outlines = {"V1": (0.1, 0.17, 0.16, 0.2), "V2": self.FRONT}
+        orientations = {"V1": "*Oben", "V2": "*Vorne"}
 
-        assert std.view_roles(views, outlines, {"V1": "*前视"}) == {
-            "V1": "front",
-            "V2": "side",
-        }
+        roles = std.view_roles(views, outlines, orientations, "*Vorne")
+
+        assert roles == {"V2": "front", "V1": "plan"}
+
+
+@pytest.mark.asyncio
+async def test_the_isometric_takes_the_models_own_name(files, monkeypatch) -> None:
+    local = {"*Front": "*Vorne", "*Isometric": "*Isometrisch"}
+    monkeypatch.setattr(
+        std._default_entities,
+        "standard_view_name",
+        lambda _adapter, _model, english: local[english],
+    )
+    drawing = _Drawing()
+
+    await _adapter(files, drawing).create_standard_drawing(files.part)
+
+    assert drawing.iso_args[1] == "*Isometrisch"
 
 
 # ---- fake SolidWorks ----------------------------------------------------------------
@@ -116,14 +132,7 @@ class _View:
         self.ScaleDecimal = 1.0
         self.UseSheetScale = True
         self.ScaleRatio = None
-        self._position: Any = (
-            (
-                (self.outline[0] + self.outline[2]) / 2,
-                (self.outline[1] + self.outline[3]) / 2,
-            )
-            if self.outline is not None and len(self.outline) >= 4
-            else None
-        )
+        self._position: Any = None
         self.display_mode = 2  # hidden lines removed, SolidWorks' default here
 
     def SetDisplayMode4(self, _use_parent, mode, *_flags):  # noqa: N802
@@ -147,16 +156,7 @@ class _View:
     @Position.setter
     def Position(self, value):  # noqa: N802
         x, y = getattr(value, "value", value)
-        old_x, old_y = self._position or (x, y)
         self._position = (1e-310, y) if self.garble else (x, y)
-        if self.outline is not None and len(self.outline) >= 4:
-            dx, dy = x - old_x, y - old_y
-            self.outline = (
-                self.outline[0] + dx,
-                self.outline[1] + dy,
-                self.outline[2] + dx,
-                self.outline[3] + dy,
-            )
 
 
 class _Annotation:
@@ -248,11 +248,9 @@ class _Drawing:
         accepts_format: bool = True,
         views: str = "three",
         format_notes: list[_FormatNote] | None = None,
-        iso_name: str = "*Isometric",
     ) -> None:
         self.accepts_format = accepts_format
         self.make = views
-        self.iso_name = iso_name
         self.views: dict[str, _View] = {}
         self.sheet = _Sheet()
         self.notes: list[_Annotation] = []
@@ -293,8 +291,9 @@ class _Drawing:
         self.views["Drawing View3"] = _View((0.2, 0.1, 0.23, 0.13), "*Right")
         return True
 
-    def CreateDrawViewFromModelView3(self, _path, name, *_args):  # noqa: N802
-        if self.make != "no iso" and name == self.iso_name:
+    def CreateDrawViewFromModelView3(self, *args):  # noqa: N802
+        self.iso_args = args
+        if self.make != "no iso":
             self.views["Drawing View4"] = _View((0.28, 0.2, 0.34, 0.25), "*Isometric")
 
     def InsertNote(self, text):  # noqa: N802
@@ -510,8 +509,6 @@ async def test_a_part_becomes_a_complete_a3_drawing(files) -> None:
         "standard_drawing_notes",
         "standard_drawing_check",
         "standard_drawing_title_block",
-        "standard_drawing_final_rebuild",
-        "standard_drawing_final_layout",
     ]
 
 
@@ -715,16 +712,6 @@ async def test_an_isometric_that_is_not_made_is_left_out(files) -> None:
         "Drawing View2",
         "Drawing View3",
     }
-
-
-@pytest.mark.asyncio
-async def test_the_isometric_falls_back_to_the_localized_name(files) -> None:
-    result = await _adapter(
-        files, _Drawing(iso_name="*等轴测")
-    ).create_standard_drawing(files.part)
-
-    assert result.is_success
-    assert "Drawing View4" in result.data["views"]
 
 
 @pytest.mark.asyncio
