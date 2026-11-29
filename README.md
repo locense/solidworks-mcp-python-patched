@@ -44,7 +44,7 @@
 
 上游的完整说明见 [README.upstream.md](README.upstream.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。本次验证与待检查项见 [本地验收报告](docs/patches/2.2.0-review-zh.md)。
 
-本分支仅本地制作，等待检查后上传 GitHub。`server.json` 描述本补丁仓库，不指向上游 PyPI 包；当前安装方式是本地源码或本地 wheel。继承的上游发布流程仅允许在上游仓库运行，不会从本仓库发布到其 PyPI/MCP Registry。
+本补丁已完成本地验收，可从本仓库源码安装，也可使用本地构建的 wheel。`server.json` 描述本补丁仓库，不指向上游 PyPI 包。继承的上游发布流程仅允许在上游仓库运行，不会从本仓库发布到其 PyPI/MCP Registry。
 
 ## 安装
 
