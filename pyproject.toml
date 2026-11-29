@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "solidworks-mcp-python"
 version = "2.2.0.post1"
-description = "Python MCP server for SolidWorks: lets Claude and other AI agents build parts, assemblies and drawings through the SolidWorks COM API."
+description = "SolidWorks MCP Chinese compatibility patch for reference names, standard views and drawing layout."
 # The README with relative links made absolute for PyPI: see the fancy-pypi-readme hook.
 dynamic = ["readme"]
 requires-python = ">=3.13"
@@ -14,7 +14,7 @@ authors = [
     { name = "Andrew Bartels" },
 ]
 maintainers = [
-    { name = "Andrew Bartels" },
+    { name = "locense" },
 ]
 keywords = ["solidworks", "mcp", "model-context-protocol", "mcp-server", "cad", "cad-automation", "solidworks-api", "pywin32", "claude", "ai-agents"]
 classifiers = [
@@ -136,10 +136,10 @@ rag = [
 
 [project.urls]
 "Homepage" = "https://github.com/locense/solidworks-mcp-python-patched"
-"Documentation" = "https://andrewbartels1.com/SolidworksMCP-python/"
+"Documentation" = "https://locense.github.io/solidworks-mcp-python-patched/"
 "Bug Reports" = "https://github.com/locense/solidworks-mcp-python-patched/issues"
 "Source" = "https://github.com/locense/solidworks-mcp-python-patched"
-"Changelog" = "https://github.com/andrewbartels1/SolidworksMCP-python/blob/main/CHANGELOG.md"
+"Changelog" = "https://github.com/locense/solidworks-mcp-python-patched/blob/main/CHANGELOG.md"
 
 "Upstream" = "https://github.com/andrewbartels1/SolidworksMCP-python"
 

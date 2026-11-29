@@ -1,21 +1,22 @@
 # SolidWorks MCP Server
 
-> Python MCP server for SolidWorks automation with 134 tools
+> SolidWorks MCP Chinese compatibility patch for reference names, standard views and drawing layout
 
 ## Overview
 
-- [SolidWorks MCP Server](https://locense.github.io/solidworks-mcp-python-patched/): An MCP server that lets AI agents drive SolidWorks: describe a part, and the agent builds it with the server's 123 tools and checks what SolidWorks reports back.
+- [SolidWorks MCP 中文兼容补丁](https://locense.github.io/solidworks-mcp-python-patched/): 为 SolidWorks MCP 增加中文基准面、标准视图和工程图布局兼容。当前补丁版本为 `2.2.0.post1`，基于上游 `v2.2.0`，从本仓库源码安装。
 - [Demos](https://locense.github.io/solidworks-mcp-python-patched/demos/): Every demo on this page drove a real SolidWorks 2026 session through the same MCP tools an MCP client calls, and checked what SolidWorks reported back. Each GIF was captured from that run, with the tool call and its result captioned beneath the SolidWorks window.
 - [Progress](https://locense.github.io/solidworks-mcp-python-patched/progress/): How far to trust each tool, and how much of SolidWorks' COM API the project reaches. Everything on this page is generated from the code by `python -m solidworks_mcp.progress.generate`, and a test fails when it's out of date, so it moves with every tool added or fixed.
 - [Compatibility](https://locense.github.io/solidworks-mcp-python-patched/compatibility/): The SolidWorks releases the selftest has been run on, and how each area did. The server is developed against SolidWorks 2026; every other row comes from a user's report.
 
 ## 中文补丁
 
-- [2.2.0 中文兼容补丁本地验收](https://locense.github.io/solidworks-mcp-python-patched/patches/2.2.0-review-zh/): 本次交付版本为 `2.2.0.post1`，基于上游正式标签 `v2.2.0`，工作分支为 `sync/upstream-2.2.0-zh`。本地制作日期：2026-11-29（香港时间）。
+- [2.2.0 中文兼容补丁验证报告](https://locense.github.io/solidworks-mcp-python-patched/patches/2.2.0-review-zh/): `2.2.0.post1` 基于上游 `v2.2.0`，增加简繁中文名称兼容和工程图布局校验。本报告记录 2026-11-29 的版本验证结果、复现方式和覆盖范围。
 - [2.2.0 中文环境实机自检](https://locense.github.io/solidworks-mcp-python-patched/patches/2.2.0-selftest/): 以下报告记录 `2.2.0.post1` 在 SolidWorks 2026 简体中文环境中的实机自检结果，四项检查全部通过。
 
 ## Getting Started
 
+- [中文补丁版安装指南](https://locense.github.io/solidworks-mcp-python-patched/getting-started/patched-installation/): 从当前仓库安装 `2.2.0.post1`，在自己的环境中生成 MCP 客户端配置，并检查 SolidWorks 连接。所有命令均从仓库根目录执行。
 - [Installation Guide](https://locense.github.io/solidworks-mcp-python-patched/getting-started/installation/): Real SolidWorks automation needs Windows 10 or 11 with SolidWorks installed and opened at least once. Linux and WSL work for the docs, the tests and mock mode.
 - [Quick Start Guide](https://locense.github.io/solidworks-mcp-python-patched/getting-started/quickstart/): Get running quickly with the verified Windows setup.
 - [Tutorial Tracks](https://locense.github.io/solidworks-mcp-python-patched/getting-started/tutorial-tracks/): Build SolidWorks parts from scratch using the MCP server and Python scripting.

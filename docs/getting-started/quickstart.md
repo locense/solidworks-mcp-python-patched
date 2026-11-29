@@ -1,5 +1,8 @@
 # Quick Start Guide
 
+!!! note "Chinese compatibility patch"
+    The commands below describe the upstream package. For the patch maintained in this repository, follow the [patch installation guide](patched-installation.md).
+
 Get running quickly with the verified Windows setup.
 
 ## Prerequisites

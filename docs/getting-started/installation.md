@@ -1,5 +1,8 @@
 # Installation Guide
 
+!!! note "Installing the Chinese compatibility patch"
+    This page describes the upstream distribution. To install this repository's patch, use the [patch installation guide](patched-installation.md).
+
 Real SolidWorks automation needs Windows 10 or 11 with SolidWorks installed and opened at least once. Linux and WSL work for the docs, the tests and mock mode.
 
 ## 1. Install uv

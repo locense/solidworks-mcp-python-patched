@@ -1,6 +1,6 @@
 site_name: SolidWorks MCP Server
 site_url: https://locense.github.io/solidworks-mcp-python-patched/
-site_description: Python MCP server for SolidWorks automation with 134 tools
+site_description: SolidWorks MCP Chinese compatibility patch for reference names, standard views and drawing layout
 strict: true
 
 # Repository
@@ -26,11 +26,12 @@ nav:
   - Progress: progress.md
   - Compatibility: compatibility.md
   - 中文补丁:
-      - 2.2.0 更新与验收: patches/2.2.0-review-zh.md
+      - 2.2.0 补丁与验证: patches/2.2.0-review-zh.md
       - 2.2.0 实机自检: patches/2.2.0-selftest.md
   - Getting Started:
-      - Installation: getting-started/installation.md
-      - Quick Start: getting-started/quickstart.md
+      - 中文补丁安装: getting-started/patched-installation.md
+      - Upstream Installation Reference: getting-started/installation.md
+      - Upstream Quick Start Reference: getting-started/quickstart.md
       - Tutorial Tracks: getting-started/tutorial-tracks.md
       - SolidWorks as Code: getting-started/solidworks-as-code.md
       - U-Joint Assembly Build (From Scratch): getting-started/tutorials/u-joint-assembly-build.md

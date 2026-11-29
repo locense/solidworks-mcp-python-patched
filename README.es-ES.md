@@ -1,8 +1,10 @@
 
 
-**Idiomas:** [English](README.md) | [Español](README.es-ES.md)
+**Idiomas:** [English](README.upstream.md) | [Español](README.es-ES.md)
 
 # Asistente CAD de SolidWorks y Servidor MCP
+
+> **Referencia del proyecto original:** Este documento describe la distribución original. Para instalar el parche de este repositorio, consulte el [README del parche](README.md).
 
 [![Python 3.13+](https://img.shields.io/badge/python-3.13+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

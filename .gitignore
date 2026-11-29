@@ -13,6 +13,8 @@ info/
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
 
 # Logs
 logs/
@@ -61,7 +63,6 @@ coverage/
 venv/
 __pycache__/
 *.pyc
-EOF < /dev/null
 .prettierrc
 
 # docs folder (if built locally)
@@ -86,6 +87,15 @@ tmp/ui_smoke/
 !.claude/commands/**
 !.claude/skills/
 !.claude/skills/**
+
+# Personal MCP client settings and local backups
+.codex/
+.cursor/
+.mcp.json
+mcp.json
+claude_desktop_config.json
+*.bak
+*.bak-*
 
 # random mypy artifacts
 mypy_*
