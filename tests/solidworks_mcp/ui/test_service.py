@@ -734,7 +734,7 @@ def test_sanitize_ui_text_variants(input_value, fallback, expected):
 @pytest.mark.parametrize(
     "input_path,expected",
     [
-        ('"C:\\Users\\andre\\test.sldprt"', "C:\\Users\\andre\\test.sldprt"),
+        ('"C:\\Users\\example\\test.sldprt"', "C:\\Users\\example\\test.sldprt"),
         ("'D:/models/part.sldprt'", "D:/models/part.sldprt"),
         ("/home/user/model.sldprt", "/home/user/model.sldprt"),
         ("no_quotes.sldprt", "no_quotes.sldprt"),

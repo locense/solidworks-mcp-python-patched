@@ -13,3 +13,4 @@
 - [ ] Tests sit beside the module they exercise (`tests/solidworks_mcp/<path>/test_<module>.py`)
 - [ ] Tools use the error boundary helpers (`require_success`, `ToolOperationError`, ...) rather than `try/except`
 - [ ] No new claims in README or docs that a test or live run doesn't back up
+- [ ] Public examples use placeholders or repository-relative paths; personal client settings, credentials and raw workstation logs are excluded

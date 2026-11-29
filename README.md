@@ -1,108 +1,88 @@
-# SolidWorks MCP Python — 中文本地化补丁版
+# SolidWorks MCP Python — 中文兼容补丁
 
 [![Python 3.13+](https://img.shields.io/badge/python-3.13%2B-blue.svg)](https://www.python.org/downloads/)
-[![SolidWorks 2026](https://img.shields.io/badge/SolidWorks-2026-red.svg)](https://www.solidworks.com/)
+[![CI](https://github.com/locense/solidworks-mcp-python-patched/actions/workflows/ci.yml/badge.svg)](https://github.com/locense/solidworks-mcp-python-patched/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![M8ven Score](https://m8ven.ai/badge/mcp/locense/solidworks-mcp-python-patched)](https://m8ven.ai/mcp/locense/solidworks-mcp-python-patched?s=readme)
 
-本仓库是 [andrewbartels1/SolidworksMCP-python](https://github.com/andrewbartels1/SolidworksMCP-python) 的补丁版本，增加了对简体中文 SolidWorks 的视图名称兼容，并加强了一键工程图的布局校验。
+基于 [andrewbartels1/SolidworksMCP-python](https://github.com/andrewbartels1/SolidworksMCP-python) 的中文兼容补丁，为 MCP 客户端提供 SolidWorks 零件、装配体和工程图工具，重点改进中文基准面、标准视图名称及工程图布局。
 
-> 这是非官方补丁仓库，与 Dassault Systèmes 及上游仓库维护者没有隶属关系。
+当前补丁版本为 **`2.2.0.post1`**，基于上游 **`v2.2.0`**。这是独立维护的非官方补丁仓库，采用 MIT 许可。
 
-完整的上游功能说明见 [README.upstream.md](README.upstream.md)。
+## 补丁功能
 
-## 补丁内容
+- **基准面与原点**：接受简体、繁体名称，按模型实体识别默认基准面，兼容重命名。
+- **标准视图**：优先使用模型实际名称，再依次尝试英文、简体和繁体名称。
+- **轴测与当前视图**：支持 `三轴测`、`二轴测`、`当前视图` 等输入，适配中文 SolidWorks 的原生名称和视图调色板。
+- **工程图布局**：根据实际视图边界检查排版，必要时降低比例；保存和导出前重建并复核布局，失败时返回错误。
+- **模拟模式**：与真实适配器共用标准方向名称表，便于在不连接 SolidWorks 时测试工具调用。
 
-- 优先读取模型真实的标准视图名；无法使用时自动尝试英文、简体和繁体名称，包括：
-  - `*Front` → `*前视`
-  - `*Back` → `*后视`
-  - `*Left` → `*左视`
-  - `*Right` → `*右视`
-  - `*Top` → `*上视`
-  - `*Bottom` → `*下视`
-  - `*Isometric` → `*等轴测`
-  - `*Trimetric` → `*上下二等角轴测`（也接受 `三轴测` 输入）
-  - `*Dimetric` → `*左右二等角轴测`（也接受 `二轴测` 输入）
-  - `current` / `当前视图` → 视图调色板中的 `*当前`（简体中文实测）
-- 单个工程图视图与 `generate_drawing_package` 共用本地化名称回退。
-- 中文视图方向可以正确识别为前视图、俯视图和侧视图。
-- 自动布局会读取实际视图边界；视图移动失败或超出图纸时自动降低比例。
-- 保存和导出 PDF 前强制重建图纸，并再次验证所有视图仍在规划区域内。
-- 无法得到合格版面时返回明确错误，不再静默生成“看似成功”的图纸。
+| 输入示例 | 对应方向或实体 |
+| --- | --- |
+| `前视基准面`、`前視基準面`、`XY` | 前视基准面 |
+| `上视基准面`、`上視基準面`、`XZ` | 上视基准面 |
+| `右视基准面`、`右視基準面`、`YZ` | 右视基准面 |
+| `前视`、`前視`、`front` | 前视图 |
+| `等轴测`、`等角視`、`isometric` | 等轴测视图 |
+| `三轴测`、`trimetric` | 上下二等角轴测 |
+| `二轴测`、`dimetric` | 左右二等角轴测 |
+| `当前视图`、`current` | 模型当前视图 |
 
-## 2.2.0 同步说明
-
-- 上游基线：`v2.2.0`，提交 `db355dee2cc41e2f9d3e7d60d7d8f491aa3bed6e`。
-- 补丁版本：`2.2.0.post1`。完整保留 2.2.0 的装配体工具、COM 兼容与修复。
-- 采用上游按模型自身信息识别标准视图与默认基准面的机制，兼容重命名。
-- 基准面支持直接传入 `前视基准面`、`上视基准面`、`右视基准面`、`原点`，以及繁体名称；装配体的 `@零件@装配体` 后缀保持不变。
-- 视图支持直接传入 `前视`、`上视`、`等轴测` 等中文名称。优先读取模型真实视图名，失败时再尝试英文及中文名称，且不重复创建视图。
-- 自定义 `*视图名称` 保留；无法识别的普通名称返回错误。
-- 当前视图通过视图调色板接口放置，支持 `current`、`当前视图` 和 `*当前`；同样以图纸实际增加一个视图确认成功。
-- 上游 2.2.0 修正了坐标面映射：`XY` 为前视基准面，`XZ` 为上视基准面，`YZ` 为右视基准面。
-- 保留实际视图边界、缩小比例重试、导出前重建与布局复核；最终重建失败也会阻止导出。
-
-上游的完整说明见 [README.upstream.md](README.upstream.md)，版本记录见 [CHANGELOG.md](CHANGELOG.md)。本次验证与待检查项见 [本地验收报告](docs/patches/2.2.0-review-zh.md)。
-
-本补丁已完成本地验收，可从本仓库源码安装，也可使用本地构建的 wheel。`server.json` 描述本补丁仓库，不指向上游 PyPI 包。继承的上游发布流程仅允许在上游仓库运行，不会从本仓库发布到其 PyPI/MCP Registry。
+`XY`、`XZ`、`YZ` 的对应关系沿用上游 2.2.0；从旧版升级时，应核对依赖坐标面缩写的脚本。
 
 ## 安装
 
-需要 Windows、Python 3.13+、`uv`，以及至少启动过一次的 SolidWorks。
+真实 CAD 操作需要 Windows、已安装并启动的 SolidWorks，以及 Python 3.13+。下面使用 [uv](https://docs.astral.sh/uv/) 在仓库目录创建独立环境：
 
 ```powershell
 git clone https://github.com/locense/solidworks-mcp-python-patched.git
 cd solidworks-mcp-python-patched
-
 uv venv .venv --python 3.13
 uv pip install --python .venv\Scripts\python.exe -e .
 ```
 
-运行实机自检：
+检查已安装版本：
+
+```powershell
+.\.venv\Scripts\python.exe -c "from importlib.metadata import version; print(version('solidworks-mcp-python'))"
+```
+
+输出应为 `2.2.0.post1`。本补丁从当前仓库源码安装；直接从 PyPI 安装同名包会使用上游发布内容。
+
+## 连接 MCP 客户端
+
+安装后，可运行交互式配置向导，为其支持的客户端生成启动配置：
+
+```powershell
+.\.venv\Scripts\solidworks-mcp-python.exe setup
+```
+
+手动配置其他客户端时，选择 **stdio** 连接，使用当前安装环境中的 `solidworks-mcp-python` 可执行程序，并按实际 SolidWorks 版本传入 `--year`。客户端配置由使用者在自己的环境中生成。
+
+启动自检示例（SolidWorks 2026）：
 
 ```powershell
 .\.venv\Scripts\solidworks-mcp-python.exe selftest --year 2026
 ```
 
-运行测试依赖：
+完整步骤、通用启动参数和开发检查见 [补丁版安装指南](docs/getting-started/patched-installation.md)。
 
-```powershell
-uv pip install --python .venv\Scripts\python.exe -e ".[test]"
-```
+## 兼容性与验证
 
-## Codex MCP 配置
+补丁的实机验证覆盖 **SolidWorks 2026 简体中文环境**。繁体名称输入已在该环境验证；其他年份和安装语言的兼容性需要分别验证。
 
-将路径替换为本仓库的实际位置：
+工程图检查可能提示未标注尺寸等问题。自动生成后仍应核对尺寸、比例和布局；名称兼容与排版检查不替代工程图完整性审查。
 
-```toml
-[mcp_servers.solidworks]
-command = 'C:\path\to\solidworks-mcp-python-patched\.venv\Scripts\solidworks-mcp-python.exe'
-args = ["--year", "2026"]
-cwd = 'C:\path\to\solidworks-mcp-python-patched'
-startup_timeout_sec = 240.0
-tool_timeout_sec = 1800.0
+- [2.2.0 补丁说明与验证范围](docs/patches/2.2.0-review-zh.md)
+- [实机自检结果](docs/patches/2.2.0-selftest.md)
+- [自动化检查](https://github.com/locense/solidworks-mcp-python-patched/actions)
 
-[mcp_servers.solidworks.env]
-SOLIDWORKS_MCP_TOOL_MODE = "search"
-PYTHONIOENCODING = "utf-8"
-PYTHONUNBUFFERED = "1"
-PYTHONUTF8 = "1"
-```
+## 文档与反馈
 
-`SOLIDWORKS_MCP_TOOL_MODE="search"` 只向模型暴露四个入口工具，按需查找完整工具集。删除该环境变量可恢复完整工具列表。
+- [补丁文档网站](https://locense.github.io/solidworks-mcp-python-patched/)
+- [上游 README 快照](README.upstream.md)：原版功能和用法参考；安装本补丁请使用本文步骤。
+- [上游更新记录](CHANGELOG.md)
+- [问题与建议](https://github.com/locense/solidworks-mcp-python-patched/issues)
 
-配置变更后需要完全退出并重新打开 Codex。
+## 许可
 
-## 已知限制
-
-- 一键工程图遇到极小的尺寸标注时，仍可能报告 `line_through_own_view` 等标注冲突。
-- 此类冲突现在会明确返回错误，不会将存在排版问题的图纸标记为成功。
-- 建议生成图纸后打开 PDF 做一次视觉检查，尤其是尺寸密集的小型零件。
-
-## 来源与许可
-
-本项目基于上游 MIT 许可代码修改。原始版权声明保留在 [LICENSE](LICENSE) 中。
-本仓库同样以 [MIT License](LICENSE) 发布。
-
-- 上游项目：<https://github.com/andrewbartels1/SolidworksMCP-python>
-- 上游完整 README：<https://github.com/andrewbartels1/SolidworksMCP-python#readme>
+本项目及上游代码采用 [MIT License](LICENSE)，保留原始版权声明。

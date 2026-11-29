@@ -1,5 +1,7 @@
 # SolidWorks CAD Assistant & MCP Server
 
+> **Upstream reference:** This file preserves the upstream README for feature reference. Install this repository's patch using the [Chinese README](README.md); PyPI commands below refer to the upstream distribution.
+
 <!-- mcp-name: io.github.andrewbartels1/solidworks-mcp-python -->
 
 **Languages:** [English](README.md) | [Español](README.es-ES.md)

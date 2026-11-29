@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    # The patched fork ships locally; upstream owns PyPI and MCP Registry publishing.
+    # This fork is installed from source; upstream owns PyPI and MCP Registry publishing.
     if: github.repository == 'andrewbartels1/SolidworksMCP-python'
     runs-on: ubuntu-latest
     steps:

@@ -36,7 +36,7 @@ doesn't touch the Top plane. Use the real registered MCP tools for every
 step, not raw COM calls.
 """
 
-REPO_ROOT = Path(r"C:\Users\andre\dev\SolidworksMCP-python")
+REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from fastmcp import FastMCP  # noqa: E402
@@ -115,7 +115,7 @@ async def build() -> None:
         print("\nStep 2/9: sketch the 30x30mm block profile on the Top plane")
         _check("create_sketch", await tools["create_sketch"](CreateSketchInput(plane="Top")))
         bottom = await tools["add_line"](AddLineInput(x1=0, y1=0, x2=BLOCK_SIZE, y2=0))
-        right = await tools["add_line"](AddLineInput(x1=BLOCK_SIZE, y1=0, x2=BLOCK_SIZE, y2=BLOCK_SIZE))
+        await tools["add_line"](AddLineInput(x1=BLOCK_SIZE, y1=0, x2=BLOCK_SIZE, y2=BLOCK_SIZE))
         await tools["add_line"](AddLineInput(x1=BLOCK_SIZE, y1=BLOCK_SIZE, x2=0, y2=BLOCK_SIZE))
         left = await tools["add_line"](AddLineInput(x1=0, y1=BLOCK_SIZE, x2=0, y2=0))
         await tools["add_sketch_dimension"](

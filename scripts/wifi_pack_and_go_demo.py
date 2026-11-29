@@ -11,7 +11,7 @@ in the same style as ``demo_sketches.py`` and ``demo_sweep_loft.py``.
 
 Run with the project virtualenv on a Windows box that already has SolidWorks open::
 
-    .\.venv\Scripts\python.exe scripts\wifi_pack_and_go_demo.py
+    .\.venv\Scripts\python.exe scripts\wifi_pack_and_go_demo.py --source "assembly.SLDASM"
 
 Output is written to ``out/pack_and_go/`` inside the repository root:
 
@@ -23,7 +23,7 @@ Output is written to ``out/pack_and_go/`` inside the repository root:
 MCP tool equivalent (what an LLM would call)::
 
     pack_and_go_assembly({
-        "source_path": r"C:\Users\andre\Downloads\wall_marker_jig_assem.SLDASM",
+        "source_path": r"<assembly-directory>\wall_marker_jig_assem.SLDASM",
         "target_dir":  r"<repo>\out\pack_and_go",
         "export_preview": true
     })
@@ -31,6 +31,7 @@ MCP tool equivalent (what an LLM would call)::
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import json
 import sys
@@ -44,7 +45,6 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from solidworks_mcp.adapters.pywin32_adapter import PyWin32Adapter  # noqa: E402
 
-SOURCE = Path(r"C:\Users\andre\Downloads\wall_marker_jig_assem.SLDASM")
 OUT_DIR = REPO_ROOT / "out" / "pack_and_go"
 
 
@@ -69,7 +69,9 @@ async def build_pack_and_go(source: Path, out_dir: Path) -> dict[str, Any]:
         )
         _check("pack_and_go_assembly", result)
         print(f"  {len(result.data['copied_files'])} file(s) copied -> {out_dir}")
-        for src, status in zip(result.data["source_files"], result.data["save_statuses"], strict=False):
+        for src, status in zip(
+            result.data["source_files"], result.data["save_statuses"], strict=False
+        ):
             print(f"    {'OK' if status == 0 else 'FAIL'} {src}")
 
         # Step 5: isometric PNG preview
@@ -104,17 +106,25 @@ async def build_pack_and_go(source: Path, out_dir: Path) -> dict[str, Any]:
             print(f"  WARN disconnect: {exc}")
 
 
-def main() -> int:
-    if not SOURCE.exists():
-        print(f"ERROR: source not found: {SOURCE}")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--source", type=Path, required=True, help="Source assembly file"
+    )
+    parser.add_argument("--output-dir", type=Path, default=OUT_DIR)
+    args = parser.parse_args(argv)
+    source = args.source.resolve()
+    out_dir = args.output_dir.resolve()
+    if not source.is_file():
+        print(f"ERROR: source not found: {source}")
         return 2
     try:
-        report = asyncio.run(build_pack_and_go(SOURCE, OUT_DIR))
+        report = asyncio.run(build_pack_and_go(source, out_dir))
     except Exception:
         traceback.print_exc()
         return 1
 
-    report_path = OUT_DIR / "pack_and_go_report.json"
+    report_path = out_dir / "pack_and_go_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
     print("\nReport:")
     print(json.dumps(report, indent=2))

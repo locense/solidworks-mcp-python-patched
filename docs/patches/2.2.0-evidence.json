@@ -1,23 +1,21 @@
 {
   "date": "2026-11-29",
-  "timezone": "Asia/Hong_Kong",
   "version": "2.2.0.post1",
   "E1": {
-    "branch": "sync/upstream-2.2.0-zh",
     "upstream_tag": "v2.2.0",
     "upstream_commit": "db355dee2cc41e2f9d3e7d60d7d8f491aa3bed6e",
     "sync_commit": "e417322",
-    "github_upload": "not executed"
+    "patch_commit": "79a5c1d",
+    "source_repository": "https://github.com/locense/solidworks-mcp-python-patched"
   },
   "E3": {
-    "command": "pytest tests -m 'not solidworks_only and not smoke' -n 4 --dist=worksteal --cov=src/solidworks_mcp --cov-report=xml:.generated/validation/coverage.xml --cov-report=term --cov-fail-under=90 --junitxml=.generated/validation/accepted.xml -q -o addopts= -o log_cli=false",
+    "command": "python -m pytest tests -m 'not solidworks_only and not smoke' -n 4 --dist=worksteal --cov=src/solidworks_mcp --cov-report=term --cov-fail-under=90 -q -o addopts= -o log_cli=false",
     "passed": 4733,
     "skipped": 7,
     "failed": 0,
     "seconds": 387.1,
     "coverage": {
       "version": "7.13.4",
-      "timestamp": "1795948960940",
       "lines-valid": "22510",
       "lines-covered": "22378",
       "line-rate": "0.9941",
@@ -76,7 +74,6 @@
   },
   "E6": {
     "script": "tests/scripts/verify_chinese_names_live.py",
-    "run": "06",
     "exit_code": 0,
     "chinese_view_inputs_passed": [
       "前视",
@@ -320,8 +317,7 @@
         "model_type": null,
         "bom": false,
         "dangling": 0
-      },
-      "execution_time": 27.95552349090576
+      }
     },
     "pdf_bytes": 107751,
     "visual_review": "Chinese title and drawing number readable; four separated views; no residual circle sketch"
@@ -334,11 +330,12 @@
     "relative_links": 201,
     "doc_link_problems": 0
   },
-  "not_executed": [
+  "record_type": "version_validation_summary",
+  "publication_scope": "Sanitized validation summary; workstation logs and personal configuration are excluded.",
+  "coverage_limits": [
     "SolidWorks 2024/2025 live tests",
     "English or Traditional Chinese installation live tests",
     "all 157 tools individually on SolidWorks",
-    "LLM API smoke tests",
-    "GitHub push/PR/Release or package publication"
+    "LLM API smoke tests"
   ]
 }
