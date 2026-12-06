@@ -30,9 +30,9 @@ classifiers = [
 ]
 
 dependencies = [
-    "fastmcp>=3.2.2",
+    "fastmcp>=3.4.12",
     "mcp>=1.28.1",
-    "pydantic>=2.5.0",
+    "pydantic>=2.14.4",
     "pydantic-ai-slim[openai,anthropic,mcp]>=1.107.4,<2",
     "sqlmodel>=0.0.22",
     "chardet<6",
@@ -40,15 +40,15 @@ dependencies = [
     "pywin32-ctypes>=0.2.0; platform_system=='Windows'",
     "loguru>=0.7.0",
     "typing-extensions>=4.8.0",
-    "httpx>=0.24.0",
-    "uvicorn>=0.24.0",
+    "httpx>=0.29.0",
+    "uvicorn>=0.55.0",
     "python-dotenv>=1.0.0",
     "jinja2>=3.1.0",
     "sqlalchemy>=2.0.0",
     "aiosqlite>=0.19.0",
     "urllib3>=2.7.0",
-    "charset-normalizer>=3.4.0",
-    "typer>=0.12.0",
+    "charset-normalizer>=3.5.3",
+    "typer>=0.29.3",
     "rich>=13.0.0",
     "pyasn1>=0.6.4",
     "defusedxml>=0.7.1",  # parses .sldmat material libraries safely
@@ -73,21 +73,21 @@ dev = [
     "mypy>=1.6.0",
     "types-PyYAML>=6.0",  # stubs mypy needs (make typecheck)
     "types-defusedxml>=0.7",
-    "ruff>=0.1.0",
+    "ruff>=0.17.6",
     "black>=23.9.0",
     
     # Documentation validation
     "pydocstyle>=6.3.0",  # Google style docstring validation
     "doc8>=1.1.0",  # Documentation linting
     "sphinx>=7.0.0",  # API documentation generation
-    "sphinx-autodoc-typehints>=1.24.0",
+    "sphinx-autodoc-typehints>=3.17.7",
     
     # Development workflow
     "pre-commit>=3.4.0",
-    "tox>=4.11.0",
+    "tox>=4.67.19",
     "factory-boy>=3.3.0",
     "build>=1.0.0",  # `python -m build`, used by `make build`
-    "pyyaml>=6.0",  # solidworks_mcp.doc_links reads mkdocs.yml
+    "pyyaml>=6.0.4",  # solidworks_mcp.doc_links reads mkdocs.yml
 ]
 test = [
     "pytest>=7.4.0",
@@ -98,16 +98,16 @@ test = [
     "pytest-timeout>=2.1.0",
     "pytest-xdist>=3.3.0",
     "coverage[toml]>=7.3.0",
-    "fastapi>=0.115.0",
+    "fastapi>=0.165.1",
     "numpy>=1.26.0",
     "pypdfium2>=4.30.0",  # live demos render each exported PDF into a frame
-    "pyyaml>=6.0",  # solidworks_mcp.doc_links reads mkdocs.yml
+    "pyyaml>=6.0.4",  # solidworks_mcp.doc_links reads mkdocs.yml
 ]
 docs = [
     # <2: MkDocs 2 is announced to drop support for existing themes, plugins
     # and configs (#46); stay on 1.x until the ecosystem moves.
     "mkdocs>=1.5.0,<2",
-    "mkdocs-material>=9.4.0",
+    "mkdocs-material>=9.8.2",
     "mkdocs-awesome-pages-plugin>=2.9.0",
     "mkdocs-mermaid2-plugin>=1.1.0",
     "mkdocs-include-markdown-plugin>=6.0.0",
@@ -121,7 +121,7 @@ docs = [
     "pygments>=2.16.0",  # For syntax highlighting
 ]
 ui = [
-    "fastapi>=0.115.0",
+    "fastapi>=0.165.1",
 ]
 vision = [
     "pillow>=10.0.0",
